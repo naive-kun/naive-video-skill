@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Naive Video · 口播课堂</title>
+<style>{{FONTS}}</style>
+{{MASKS}}
+<script src="gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body,#root{width:{{WIDTH}}px;height:{{HEIGHT}}px;margin:0;overflow:hidden}
+#root{position:relative;font-family:"Noto Sans SC Variable",sans-serif;font-weight:720;color:#142c36}
+#designCanvas{position:absolute;overflow:hidden;transform-origin:0 0;isolation:isolate}
+.fill,#footage{position:absolute;inset:0;width:100%;height:100%}
+#studio{background:radial-gradient(ellipse at 75% 60%,#457271,#214858 52%,#112737)}
+#studio:before{content:"";position:absolute;width:810px;height:810px;border-radius:50%;left:50%;top:11%;border:1px solid #abebe66b;box-shadow:0 0 0 68px #a7f6ff0a,0 0 0 142px #f8f8cc06}
+#film{transform-origin:50% 45%}
+#person,#letters{mask-position:var(--position,0% 0%);mask-size:600% 400%;mask-repeat:no-repeat}
+#person{mask-image:var(--sprite,none),linear-gradient(rgb(0 0 0 / var(--room,1)),rgb(0 0 0 / var(--room,1)));mask-size:600% 400%,100% 100%;mask-position:var(--position,0% 0%),0 0}
+#letters{mask-image:var(--sprite,none)}
+#art{position:absolute;bottom:0;left:50%;width:590px;height:645px;margin-left:-295px}
+.portrait #art{bottom:0;width:820px;height:896px;margin-left:-410px}
+#mark{position:absolute;left:4.2%;top:6%;font-size:21px;letter-spacing:.12em;color:#dafef5}
+#mark b{color:var(--accent);margin-right:8px}
+.tile{position:absolute;display:grid;place-items:center;background:#fffdf4;color:#123649;box-shadow:0 10px 25px #0a1d2f3d;border-radius:24%;line-height:1.42;font-weight:870;overflow:hidden}
+.tile img{display:block;width:78%;height:78%;object-fit:contain}
+.word{position:absolute;top:18%;font-weight:920;color:white;text-shadow:0 3px 18px #0006,0 1px 3px #103b3d88;line-height:1.35;white-space:nowrap}
+.portrait .word{top:11%}
+.word.right{color:var(--accent)}
+#subs{z-index:9;pointer-events:none}
+.line{position:absolute;bottom:6.5%;left:50%;transform:translateX(-50%);font-size:39px;line-height:1.45;max-width:90%;padding:8px 23px 11px;background:#081e2eef;border-radius:14px;white-space:nowrap;color:#fff;font-weight:780;border-left:8px solid var(--accent)}
+.portrait .line{bottom:10%;font-size:34px;white-space:normal;text-align:center;width:max-content;overflow-wrap:anywhere}
+.plate{position:absolute;left:6%;top:17%;width:48%;padding:31px 38px 33px;border-radius:31px;border:2px solid #fff9;background:#fffffff7;box-shadow:0 21px 54px #081e2e30;line-height:1.42}
+.plate.small{width:31%;padding:20px 23px;left:4%}
+.plate.small.right{left:auto;right:4%}
+.portrait .plate,.portrait .plate.small{left:7%;top:6%;right:auto;width:86%}
+.cap{display:inline-block;background:#d3f5e9;color:#104d49;border-radius:11px;font-size:23px;padding:5px 13px}
+.head{font-size:42px;margin:10px 0 2px;letter-spacing:-.015em;font-weight:850}
+.small .head{font-size:32px}
+.step{display:flex;align-items:center;padding:11px 16px;margin-top:12px;background:#e9f0f2;border-radius:13px;font-size:29px;gap:15px}
+.step b{color:#185858;font-size:22px}
+.result{margin:9px 0 0;font-size:63px;line-height:1.24;font-weight:860;font-variant-numeric:tabular-nums}
+.photo{position:absolute;inset:0;background:#0e222dfa;display:grid;place-items:center}
+.photo img{width:90%;height:100%;object-fit:contain;display:block}
+.photo .window{position:absolute;inset:14% 3% 22%;display:grid;justify-items:center;grid-template-rows:minmax(0,1fr)}
+.photo .caption{position:absolute;color:white;top:3.3%;font-size:32px;text-align:center;line-height:1.45}
+.portrait .photo .caption{top:6%}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="classroom" data-start="0" data-duration="{{DURATION}}" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-fps="{{FPS}}">
+<div id="designCanvas">
+<div class="fill" id="studio"></div>
+<div id="film" class="fill">
+<div id="person" class="fill">{{MEDIA}}</div>
+<div id="letters" class="fill"></div>
+<div id="avatar" class="fill">
+<svg id="art" viewBox="0 0 590 645" aria-label="示范人物">
+<path fill="#0a2335" d="M67 645Q58 479 143 432L255 393H335L447 432Q532 479 523 645Z"/>
+<path fill="#317e79" d="M72 645Q71 482 149 446L232 413Q302 482 358 413L437 444Q517 489 518 645Z"/>
+<path fill="#1a5154" d="M158 645L151 510L195 645M416 645L438 510L444 645"/>
+<rect x="241" y="302" width="108" height="142" rx="50" fill="#d48965"/>
+<g id="face">
+<circle cx="158" cy="238" r="32" fill="#e7a681"/><circle cx="432" cy="238" r="32" fill="#e7a681"/>
+<rect x="155" y="67" width="280" height="320" rx="134" fill="#f7bf94"/>
+<path fill="#132231" d="M159 237Q119 191 137 128Q151 69 195 66Q248 -2 348 36Q363 39 396 19L393 51Q441 54 459 18Q466 68 431 92Q481 148 431 237L408 154Q302 173 205 113Q176 134 159 237Z"/>
+<path fill="#344e5c" d="M185 93Q221 29 312 64Q352 82 393 65Q366 96 324 91Q237 58 185 93Z"/>
+<path d="M196 182Q225 160 258 178M333 179Q363 163 391 180" fill="none" stroke="#132231" stroke-linecap="round" stroke-width="11"/>
+<g stroke="#163847" fill="none" stroke-width="8">
+<rect x="166" y="192" width="114" height="83" rx="33"/><rect x="310" y="192" width="114" height="83" rx="33"/>
+<path d="M281 221Q295 214 309 221"/></g>
+<g id="eyes" fill="#162534"><ellipse cx="231" cy="234" rx="8" ry="13"/><ellipse cx="359" cy="234" rx="8" ry="13"/></g>
+<path d="M295 231L281 277H303" fill="none" stroke="#c47654" stroke-width="7" stroke-linejoin="round"/>
+<path d="M263 308Q291 337 330 305" fill="none" stroke="#833f34" stroke-width="10" stroke-linecap="round"/>
+</g>
+<path d="M143 610L103 585L81 478" fill="none" stroke="#225e5d" stroke-width="76" stroke-linecap="round"/>
+<g id="gesture"><rect x="49" y="360" width="71" height="118" rx="33" fill="#efb18c"/>
+<rect x="52" y="297" width="28" height="119" rx="14" fill="#f7bf94"/><rect x="100" y="361" width="29" height="78" rx="14" fill="#f7bf94" transform="rotate(23 115 400)"/></g>
+</svg>
+</div>
+</div>
+<div class="fill" id="layers"></div>
+<div class="fill" id="subs"></div>
+<div id="mark"><b>●</b> 口播课堂　/　动画示例</div>
+</div>
+</div>
+<script>
+const spec={{CONFIG}};
+const $=s=>document.querySelector(s);
+const wide=spec.wide, w=wide?1280:720,h=wide?720:1280;
+const root=$('#designCanvas'), film=$('#film'), actor=$('#person');
+root.style.cssText='width:'+w+'px;height:'+h+'px;transform:scale('+(spec.width/w)+');--accent:'+spec.accent;
+root.classList.toggle('portrait',!wide);
+if(!spec.demo){$('#avatar').remove();$('#mark').remove();}
+const tl=gsap.timeline({paused:true});
+window.__timelines=window.__timelines||{};
+function add(parent,cls,value,tag='div'){
+ const n=document.createElement(tag);n.className=cls;
+ if(value!=null)n.textContent=value;parent.append(n);return n;
+}
+function appear(n,t,s=.91,d=.21){
+ gsap.set(n,{autoAlpha:0});
+ tl.fromTo(n,{y:12,scale:s,autoAlpha:0},{y:0,scale:1,autoAlpha:1,duration:d,ease:'back.out(1.35)',immediateRender:false},t);
+}
+function exit(n,t){tl.to(n,{autoAlpha:0,y:-10,duration:.14,ease:'power2.in'},t-.14);}
+if(spec.demo){
+ tl.fromTo('#face',{rotation:-3,svgOrigin:'295 335'},{rotation:3,yoyo:true,repeat:5,duration:1.65,ease:'sine.inOut'},0);
+ tl.fromTo('#gesture',{rotation:-12,svgOrigin:'84 467'},{rotation:13,yoyo:true,repeat:3,duration:2.38,ease:'sine.inOut'},0);
+ for(const t of [1.12,4.64,8.43])tl.to('#eyes',{scaleY:.07,svgOrigin:'295 234',duration:.079,repeat:1,yoyo:true},t);
+}
+function matte(e,target){
+ const start=Math.floor(e.start*spec.rate),stop=Math.min(spec.frames,Math.ceil(e.end*spec.rate));
+ for(let f=start;f<stop;f++){
+  const k=f-start,props={'--position':(k%6)*20+'% '+(Math.floor(k%24/6)*100/3)+'%'};
+  if(k%24===0){
+   const name='sheet-'+start+'-'+Math.floor(k/24);
+   props.attr={'data-sheet':name};
+  }
+  tl.set(target,props,Math.max(0,f/spec.rate-.0001));
+ }
+ tl.set(target,{attr:{'data-sheet':'off'}},stop/spec.rate-.0001);
+}
+// Fixed-step contacts are baked into the seekable timeline. No runtime clock.
+function rain(e,d){
+ const size=wide?89:66;
+ const particles=e.items.map((label,i)=>{
+  const dir=i%2?1:-1, row=Math.floor(i/2);
+  const n=add($('#layers'),'tile');
+  if(e.images.length){const icon=add(n,'',null,'img');icon.src=e.images[i];icon.alt=label;}
+  else n.textContent=label;
+  n.style.cssText='left:0;top:0;width:'+size+'px;height:'+size+'px;font-size:'+Math.min(32,.83*size/[...label].length)+'px';
+  gsap.set(n,{autoAlpha:0});
+  return {n,dir,x:w/2+dir*w*(.29+.098*(row%2)),y:-size,
+          vx:dir*(row%2?-55:55),vy:95,spin:dir*(row*11-22),at:8*row};
+ });
+ const radius=size*.55;
+ for(let f=0;f<=158;f++){
+  const active=particles.filter(p=>p.at<=f);
+  for(const p of active){
+   p.vy+=17;p.y+=p.vy/120;p.x+=p.vx/120;p.spin*=.991;
+   const floor=(wide?485:620)-radius;
+   if(p.y>floor){p.y=floor;p.vy=-Math.abs(p.vy)*.39;p.spin+=p.dir*4;}
+   const lo=(p.dir<0 ? .033 : .705)*w+radius,hi=(p.dir<0 ? .295 : .967)*w-radius;
+   if(p.x<lo||p.x>hi){p.x=Math.min(hi,Math.max(lo,p.x));p.vx*=-.73;}
+  }
+  active.forEach((p,k)=>{
+   for(const other of active.slice(k+1)){
+    const dx=other.x-p.x,dy=other.y-p.y,dist=Math.hypot(dx,dy)||1;
+    if(dist>=2*radius)continue;
+    const ux=dx/dist,uy=dy/dist,push=radius-dist/2;
+    const impulse=Math.min(0,(other.vx-p.vx)*ux+(other.vy-p.vy)*uy)*.72;
+    p.x-=ux*push;p.y-=uy*push;other.x+=ux*push;other.y+=uy*push;
+    p.vx+=ux*impulse;p.vy+=uy*impulse;other.vx-=ux*impulse;other.vy-=uy*impulse;
+   }
+   if(f%3===0)tl.set(p.n,{x:p.x-size/2,y:p.y-size/2,rotation:p.spin,autoAlpha:1},e.start+d*f/216);
+  });
+ }
+ particles.forEach((p,i)=>{
+  tl.to(p.n,{x:p.x+p.dir*w*.38,rotation:p.dir*141,duration:d*.255,ease:'power1.in'},e.start+d*.73);
+  tl.to(p.n,{y:p.y-(i%3===1?210:445),duration:d*.255,ease:'power2.out'},e.start+d*.73);
+  tl.set(p.n,{autoAlpha:0},e.end-.001);
+ });
+}
+function words(e,d){
+ if(spec.person)matte(e,$('#letters'));
+ e.items.forEach((label,i)=>{
+  const count=[...label].length,dir=i?1:-1;
+  const n=add($('#letters'),'word '+(i?'right':''),label);
+  const span=w*(wide ? .275 : .377);
+  const offset=w*(wide ? .04 : .05);
+  n.style.cssText+=(i?'right':'left')+':'+offset+'px;width:'+span+'px;text-align:center;font-size:'+Math.min(wide?212:149,span/count*.95)+'px';
+  gsap.set(n,{autoAlpha:0});
+  const initial=(spec.person||spec.demo)&&e.type==='behind'?span*.86:span*.13;
+  tl.fromTo(n,{x:-dir*initial,scale:.74,autoAlpha:0},
+    {x:0,scale:1,autoAlpha:1,duration:d*.36,ease:'power3.out',immediateRender:false},
+    e.start+(i&&e.type==='compare'?d*.31:0));
+  exit(n,e.end);
+ });
+}
+function aside(e,d){
+ const target=spec.demo?$('#avatar'):actor;
+ const dt=Math.min(.4,d*.19);
+ if(spec.person){
+  matte(e,actor);
+  gsap.set(actor,{'--room':1});
+  tl.to(actor,{'--room':0,duration:dt*.56},e.start);
+  tl.to(actor,{'--room':1,duration:dt*.58},e.end-dt*.58);
+ }
+ const scale=wide ? .49 : .59;
+ tl.set(target,{transformOrigin:'50% 100%'},e.start);
+ tl.to(target,{scale,x:wide?410:0,y:0,duration:dt,ease:'power3.inOut'},e.start);
+ tl.to(target,{scale:1,x:0,duration:dt,ease:'power3.inOut'},e.end-dt);
+ const panel=add($('#layers'),'plate');add(panel,'head',e.title);
+ appear(panel,e.start+dt*.79,.95,dt*.53);
+ e.items.forEach((item,i)=>{
+  const row=add(panel,'step');add(row,'',String(i+1).padStart(2,'0'),'b');add(row,'',item,'span');
+  appear(row,e.start+d*(.28+.38*i/e.items.length),.97,Math.min(.21,d*.13));
+ });
+ exit(panel,e.end-dt*.68);
+}
+function scene(e){
+ const d=e.end-e.start;
+ if(e.type==='rain')return rain(e,d);
+ if(e.type==='behind'||e.type==='compare')return words(e,d);
+ if(e.type==='aside')return aside(e,d);
+ if(e.type==='punch'){
+  tl.to(film,{scale:e.zoom,ease:'power2.inOut',duration:d*.28},e.start);
+  tl.to(film,{scale:1,ease:'power2.inOut',duration:d*.32},e.end-d*.32);return;
+ }
+ if(e.type==='evidence'){
+  const panel=add($('#layers'),'photo');add(panel,'caption',e.title);
+  const image=add(add(panel,'window'),'',null,'img');image.src=e.images[0];image.alt=e.title;
+  appear(panel,e.start,.985);exit(panel,e.end);return;
+ }
+ const panel=add($('#layers'),'plate small '+e.side);
+ if(e.type==='chapter'){
+  add(panel,'cap','本节重点');add(panel,'head',e.title);
+ }else{
+  add(panel,'cap',e.title);
+  const n=add(panel,'result'),v=add(n,'','0','span');add(n,'',e.unit,'span');
+  tl.to(v,{innerText:e.value,snap:{innerText:1},duration:d*.5,ease:'power2.out'},e.start+.09);
+ }
+ appear(panel,e.start);exit(panel,e.end);
+}
+for(const event of spec.events)scene(event);
+spec.captions.forEach(([a,b,text],i)=>{
+ const n=add($('#subs'),'line',text);n.id='caption-'+i;
+ if(wide)n.style.fontSize=Math.min(39,Math.floor(1080/[...text].length))+'px';
+ gsap.set(n,{autoAlpha:0});
+ tl.set(n,{autoAlpha:1},Math.max(0,a-.0001));tl.set(n,{autoAlpha:0},b-.0001);
+});
+tl.set(root,{opacity:1},spec.duration);
+window.__timelines.classroom=tl;
+</script></body></html>

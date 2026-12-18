@@ -16,3 +16,22 @@ jobs:
         run: python3 tools/validate_skill.py .
       - name: Run smoke tests
         run: bash tests/smoke.sh
+
+  student-install:
+    name: Student install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test install, upgrade, inputs and sample boundaries
+        run: python -B tests/test_classroom.py
+        env:
+          PYTHONUTF8: "1"

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选镜头 · Naive Video</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#142d30;background:#f3f4ee;margin:0}
+main{max-width:1120px;margin:auto;padding:40px 24px 100px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.05em;margin:7px 0}
+p{margin:6px 0;color:#43585d}small{color:#176158;font-weight:720;letter-spacing:.09em}
+button{font:inherit;border:1px solid #a1b6b0;color:inherit;border-radius:14px;padding:9px 16px;background:white;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #cc541c;outline-offset:3px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:28px 0}
+.card{text-align:left;display:block;padding:10px;overflow:hidden;border:2px solid #dde5df;transition:border-color .2s}
+.card:hover{border-color:#5a9c91}.card[aria-pressed=true]{background:#e0f9ed;border-color:#087258}
+.card .row{margin:14px 7px 0;font-weight:750}.card .desc{display:block;margin:4px 7px 7px;color:#44595a;font-size:14px}
+.tag{font-size:13px;padding:2px 9px;border-radius:30px;background:#eef1f0}.card[aria-pressed=true] .tag{color:white;background:#096550}
+.stage{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:radial-gradient(circle at 70% 28%,#396866,#132a38);isolation:isolate;color:#f6faf6;container-type:inline-size}
+.stage b,.stage i,.stage em{position:absolute;display:block;line-height:1.4;font-style:normal}
+.stage .actor{width:42%;bottom:0;height:85%;left:29%;z-index:2;transform-origin:50% 100%;animation:breathe 4s infinite}
+.actor:before,.actor:after{content:"";position:absolute;inset:11% 26% 39%;background:#fcc199;border-radius:45%;box-shadow:inset 0 4cqw #15282e}
+.actor:after{inset:59% 4% -13%;background:#5fcdb6;border-radius:50% 50% 0 0;box-shadow:none}
+.actor em{z-index:1;top:35%;left:38%;width:24%;height:5%;border-left:1.45cqw solid #132932;border-right:1.45cqw solid #132932;border-radius:5px}
+.rain b{width:14%;height:24%;border-radius:24%;text-align:center;background:#f5ffed;color:#142a36;font-size:6cqw;padding:2cqw 0;animation:fall 3.1s infinite both}
+.rain b:nth-of-type(1){left:8%;top:56%}.rain b:nth-of-type(2){left:20%;top:26%;animation-delay:.17s}
+.rain b:nth-of-type(3){right:11%;top:48%;animation-delay:.28s}.rain b:nth-of-type(4){right:19%;top:15%;animation-delay:.4s}
+.behind b,.compare b{top:21%;font-size:21cqw;left:12%;animation:slide 3s infinite}
+.behind b:nth-of-type(2),.compare b:nth-of-type(2){left:auto;right:12%;color:#62e2c0;animation-name:right}
+.compare b{top:24%;font-size:10cqw;left:9%;animation-name:show}
+.compare b:nth-of-type(2){right:9%;animation:show 3s .63s infinite both}
+.punch .actor{animation:zoom 3s infinite}
+.aside .actor{animation:aside 4s infinite}
+.aside b,.count b,.chapter b,.evidence b{padding:4%;border-radius:12px;background:#fff;color:#153841;font-size:5cqw;animation:show 3s infinite}
+.aside b{left:6%;top:16%;width:53%;line-height:1.95;animation:steps 4s infinite;white-space:pre-line}
+.count b,.chapter b{top:28%;left:4%;font-size:7cqw}
+.chapter b{font-size:4.8cqw;left:5%;white-space:pre-line}
+.evidence b{inset:12% 8%;background:#fff;z-index:4;overflow:hidden;text-align:center}
+.evidence b:after{content:"第一条\A 第二条\A 第三条";white-space:pre;display:block;background:linear-gradient(transparent 33%,#baf3db 33% 66%,transparent 66%);font-size:4.8cqw;line-height:1.5;width:62%;margin:0 auto;animation:pan 3s infinite}
+@keyframes breathe{50%{transform:translateY(3%)}}
+@keyframes fall{0%{transform:translateY(-420%) rotate(20deg)}24%,34%,70%{transform:none}29%{transform:translateY(-22%)}92%,100%{transform:translateY(-380%) rotate(-90deg)}}
+@keyframes slide{0%,99%{opacity:0;transform:translateX(120%)}32%,80%{opacity:1;transform:none}}
+@keyframes right{0%,99%{opacity:0;transform:translateX(-120%)}32%,80%{opacity:1;transform:none}}
+@keyframes show{0%,100%{opacity:0;transform:translateY(13%) scale(.9)}19%,80%{opacity:1;transform:none}}
+@keyframes steps{0%,12%,90%,100%{opacity:0;clip-path:inset(0 0 100%)}27%,36%{opacity:1;clip-path:inset(0 0 60%)}48%,58%{clip-path:inset(0 0 30%)}70%,79%{opacity:1;clip-path:inset(0)}}
+@keyframes zoom{0%,100%,16%{transform:none}29%,72%{transform:scale(1.32) translateY(12%)}}
+@keyframes aside{0%,100%{transform:none}20%,80%{transform:translateX(78%) scale(.56)}}
+@keyframes pan{0%,25%{transform:translateY(0)}65%,100%{transform:translateY(-12%)}}
+body.still .stage *,body.still .stage *:after{animation-play-state:paused!important}
+section{padding:22px;background:white;border-radius:18px}
+textarea{width:100%;border:1px solid #c3cec9;padding:14px;background:#fafbf7;border-radius:10px;font:inherit;resize:vertical;margin:12px 0}
+#copy{background:#114a42;color:white}#feedback{font-size:14px;color:#174d42}
+</style></head><body><main>
+<header><div><small>NAIVE VIDEO　/　口播课堂 3.0</small><h1>你想怎么讲这一句？</h1></div><button id="play">暂停演示</button></header>
+<p>点卡片选镜头，复制下面的口令到 Codex。建议先选两三个，有合适的口播再用。</p>
+<div id="cards"></div>
+<section><div class="row"><strong id="total"></strong><button id="clear">清空选择</button></div>
+<textarea id="prompt" readonly rows="5" aria-label="给 Codex 的口令"></textarea>
+<footer><span role="status" id="feedback"></span><button id="copy">复制给 Codex</button></footer></section>
+<p>这里是静音示意，不读取你的视频，也不会自动发送。真人轮廓需要本地分割，截图要先打码。</p>
+</main><script>
+const effects=[
+ ['rain','图标弹落','讲几个工具或选项，用图片或短词。',['AI','Aa','01','Go']],
+ ['behind','字在人后','关键词从肩后出现，再向两边拉开。',['起','点']],
+ ['punch','反问推近','留住表情，强调一句，再退回来。',[]],
+ ['aside','人物让位','讲步骤时人移向角落，依次出重点。',['01　先试一次\n02　收到反馈\n03　再改一版']],
+ ['count','数字变化','只展示原文有依据的数字。',['0%']],
+ ['compare','左右对照','说到第二种选择，右边再出现。',['时间','成本']],
+ ['chapter','章节提示','短暂标明下一段要讲什么。',['02  /  03\n做判断']],
+ ['evidence','原图展示','先看清真实证据，再回到人。',['原图示意']]
+];
+const byId=id=>document.getElementById(id), selected=new Set();
+function refresh(){
+ byId('feedback').textContent='';
+ byId('total').textContent='已选 '+selected.size+' 个镜头';
+ const list=effects.filter(([key])=>selected.has(key)).map(([key,name])=>name+'（'+key+'）');
+ byId('prompt').value='使用 $talking-head-video-pipeline 口播课堂。'+
+  (list.length?'优先考虑'+list.join('、')+'，只在说到对应内容时使用。':'请根据口播自动挑选镜头。')+
+  '先检查本机和素材，按实际字幕时间安排。人物蒙版不可用时请说清替代效果。不要上传素材，不改原片和混音。先给我前 20 秒的可播放预览，等我看完再继续。';
+ for(const card of document.querySelectorAll('.card')){
+  const yes=selected.has(card.dataset.key);
+  card.setAttribute('aria-pressed',String(yes));card.querySelector('.tag').textContent=yes?'✓ 已选':'＋ 选用';
+ }
+}
+effects.forEach(([id,name,note,labels])=>{
+ const card=document.createElement('button');card.className='card';card.dataset.key=id;
+ card.innerHTML='<span class="stage '+id+'" aria-hidden="true"><i class="actor"><em></em></i></span><span class="row">'+name+' <span class="tag"></span></span><span class="desc">'+note+'</span>';
+ labels.forEach(x=>{const el=document.createElement('b');el.textContent=x;card.firstChild.append(el)});
+ card.onclick=()=>{selected.has(id)?selected.delete(id):selected.add(id);refresh()};
+ byId('cards').append(card);
+});
+byId('clear').onclick=()=>{selected.clear();refresh()};
+byId('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(byId('prompt').value);byId('feedback').textContent='已复制，回到 Codex 粘贴即可。'}
+ catch{byId('prompt').focus();byId('prompt').select();byId('feedback').textContent='已选中，请按 Ctrl+C 或 ⌘C 复制。'}
+};
+let frame=0;
+function pause(on){document.body.classList.toggle('still',on);byId('play').textContent=on?'继续演示':'暂停演示'}
+byId('play').onclick=()=>pause(!document.body.classList.contains('still'));
+setInterval(()=>{if(!document.body.classList.contains('still')&&!document.hidden)document.querySelector('.count b').textContent=Math.min(80,frame++%46*4)+'%'},65);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.getAnimations().forEach(a=>a.currentTime=1900);document.querySelector('.count b').textContent='80%';pause(true)
+}
+refresh();
+</script></body></html>

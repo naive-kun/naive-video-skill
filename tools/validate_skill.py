@@ -29,7 +29,7 @@ WORKFLOW_FILES = (
     "retro.md",
     "migrate.md",
 )
-TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".sh", ".csv"}
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".js", ".html", ".swift", ".sh", ".csv"}
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 RECURSIVE_FORCE_DELETE = re.compile(
     r"\b" + "r" + "m" + r"\s+-(?:[^\s]*r[^\s]*f|[^\s]*f[^\s]*r)\b"

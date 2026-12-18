@@ -27,7 +27,7 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 
    When trustworthy word timing exists, also write `edit/word-timeline.json` using `text`, `startMs`, and `endMs`. Preserve cue-level timing honestly when it does not.
 
-6. For text-only corrections, update SRT and CSV together without changing timestamps.
+6. For text-only corrections, update SRT, CSV, and supplied `script-text.txt` together without changing timestamps or raw transcript JSON. Preserve explicit spelling overrides, even if they look like transcription mistakes. Rebuild only caption data, preserving approved CSS, fonts, emphasis and animation.
 7. Run:
 
    ```bash

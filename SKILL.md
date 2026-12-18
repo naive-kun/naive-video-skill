@@ -1,11 +1,19 @@
 ---
 name: talking-head-video-pipeline
-description: End-to-end, stateful talking-head video production for complete beginners and experienced editors. Use when a user wants optional rough-cut guidance, transcription or caption revision, viewer-facing content logic groups, screenshot and demo placement, visual design, staged keyframe plus HyperFrames/GSAP preview, a synchronized final export, interrupted-work recovery, diagnosis, scoped revision, or reusable style learning from explicit feedback. Routes through internal workflow modules, optionally integrates video-use for raw footage, and preserves originals, evidence readability, privacy, and preview approval.
+description: 口播剪辑、视频包装与口播课堂。支持新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、图标掉落、人物蒙版、字在人后、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
 ---
 
 # Talking Head Video Pipeline
 
 Turn raw or rough-cut talking-head footage into an approved working cut, editable captions, a motion-packaged preview, and a verified final export. Treat this file as the router and shared contract. Read only the routed internal workflow and references needed for the current stage.
+
+## 口播课堂 / First session
+
+When the user asks for 口播课堂, first computer setup, an effects gallery, a 10-second self-test, a 20-second sample, or the bundled speaker effects, read [the classroom guide](references/classroom.md) first. Handle the setup and commands for the learner. Ask for one action at a time and resume prior work from project files. Do not change existing styles or restart an initialized project merely because this version has new presets.
+
+- Treat repository installation, a playable synthetic demo, real segmentation, sample review, full review and export as different outcomes. Never report success based on dependency presence alone.
+- For a classroom project, use the existing state, design and coverage gates. Use the included generator to produce actual media. Pair each selected event with a spoken cue. Use only the user's approved local images. Use [the effect picker](examples/effects.html) or choose for them when no selection was made.
+- Default to a short preview for the learner, then wait for feedback. Full preview approval is separate. Do not publish. Always ask before paid processing, uploading footage or changing system dependencies.
 
 ## Beginner Promise
 
@@ -89,12 +97,12 @@ When the user asks for the complete workflow:
 7. Collect or infer a style profile and safe zones. Offer optional screenshot-reference matching to beginners.
 8. Write an edit plan and semantic motion plan with every requested insert, logic-group link, and time range.
 9. For new projects, automatically map a few safe semantic nodes to the curated ShotCraft-inspired native pack unless the user chooses `skip`. Preserve existing approved projects, the native recipe, and offline fallback.
-10. For first-use, new-style, or reasoning-heavy work, render representative static keyframes and resolve composition problems before a full dynamic preview.
+10. For first-use, new-style, or reasoning-heavy work, resolve composition problems before full preview. Honor an explicit no-stills preference: use DOM/seek checks and, when needed, a short video instead of static keyframes.
 11. Build a HyperFrames + GSAP preview using a browser-friendly proxy if needed.
 12. Run preview quality gates and provide the official preview URL.
 13. Wait for approval unless explicitly told to skip.
 14. Render overlays or final composition using the approved working video and its audio clock.
-15. Verify file existence, duration, resolution, frame rate, and audio.
+15. Validate the final build (not only the preview), then run `tools/verify_final.py` and the hash-bound delivery gate. Read [references/final-delivery.md](references/final-delivery.md); parameter-only checks cannot prove visible content.
 16. Record only confirmed feedback as project-local lessons.
 17. After delivery, run a factual retrospective and promote only explicit, privacy-safe rules.
 
@@ -160,6 +168,8 @@ Classify feedback into one scope:
 - `product`: a privacy-safe, general reliability improvement; propose it to the skill maintainer separately.
 
 Record profile feedback in `VIDEO_LESSONS.md` with the user's words, the confirmed rule, and the affected stage. Never copy media paths or private evidence into this repository. See [references/self-iteration.md](references/self-iteration.md).
+
+Record explicit rejection as project feedback immediately, even without permission to create a permanent preference. A technical pass is not user acceptance. Mark rejected delivery conclusions as superseded and identify one current final; do not leave an empty feedback template after a correction cycle.
 
 Use the retro workflow after delivery to separate failures, environment issues, and taste feedback before promoting any rule. New projects import active private-profile rules into `VIDEO_LESSONS.md` so the editor can actually apply them.
 

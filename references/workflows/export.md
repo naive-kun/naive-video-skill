@@ -10,17 +10,20 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 2. If approval is pending, stop and request preview confirmation unless state records `skipped_by_user`.
 3. Re-run G0 and confirm the original `main_video` still exists. Resolve the timeline base as `working_video` when present, otherwise `main_video`.
 4. Determine final target resolution from the request or source; do not infer true 4K from a 1080p proxy.
+5. Read `references/final-delivery.md`, record `export_target`, and validate the actual final build at its requested viewport and ancestor bounds before rendering.
 
 ## Stable Strategy
 
-Prefer:
+Preserve the already approved and verified render route. Do not switch caption technology or composition pipelines merely because the target is 4K or the source codec is HEVC/Main10. Fix a known layout fault in the current route first.
+
+When the current renderer cannot reliably decode original-quality media, a tested fallback is:
 
 1. Render transparent motion overlays at final resolution.
 2. Use the approved full-quality timeline base (`working_video` after rough cutting, otherwise `main_video`) as the ffmpeg base.
 3. Composite inserted demos and overlays at their timeline positions.
-4. Map audio from that same intended timeline base.
+4. Map audio from that same intended timeline base, or the full-length approved mixed master when secondary demo audio was authorized.
 
-Use this strategy for 4K HEVC/Main10 or whenever preserving the locked base is important. Read `references/export-recipes.md`.
+Use the fallback only after identifying the actual limitation; recheck final layout and seek behavior without redesigning approved components. Read `references/export-recipes.md`.
 
 ## Rendering
 
@@ -43,8 +46,8 @@ Verify with `ffprobe`:
 - audio codec and stream presence
 - intended timeline-base audio packet count or equivalent synchronization evidence
 
-Perform visual frame checks unless the user explicitly declines them. Set `final_ready` only after G5 passes.
+Run `tools/verify_final.py` with the actual final-layout report and current caption/build inputs. Set `final_ready` only after the hash-bound G5 gate passes. If still-image review was declined, do not restore it automatically; complete DOM/seek, decode and audio checks without images.
 
 ## Completion
 
-Return the final file path, containing folder path, duration, resolution, and audio confirmation. State clearly if visual QA was skipped at the user's request.
+Return one current final file path, duration, resolution, and audio confirmation. Put new intermediate renders outside the delivery folder. Keep rejected files recoverable but clearly superseded; do not make the user choose among them. State honestly which checks were performed.

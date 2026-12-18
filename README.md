@@ -1,20 +1,80 @@
-# Naive Video Skill
+# Naive Video Skill 3.0 · 口播课堂
 
-给 Codex 使用的开源口播视频成片导师工作流：原片可以先走可选粗剪，也可以从现成粗剪或字幕轴开始，再完成素材插入、风格选择、可选 ShotCraft 镜头参考、HyperFrames + GSAP 预览和最终成片。
+把一段口播交给 Codex，先看 20 秒，再决定怎么改。新电脑上先做一次 10 秒自测，全程不需要学员自己敲命令。
 
-它不只是一份提示词。它包含首次初始化、可选 `video-use` 粗剪、阶段路由、项目状态、体检、迁移、质量闸门和显式反馈学习，目标是像导师一样一次问一个问题，让完全没有剪辑基础的人也能一步步拿到可播放成片。
+[下载 10 秒示范](examples/classroom-demo.mp4) · [选镜头页面](examples/effects.html) · [课堂操作手册](references/classroom.md) · [更新记录](CHANGELOG.md)
 
-## 三步开始
+## 第一次用，复制到 Codex
 
-### 1. 下载并安装
+在电脑上用 Codex 打开一个空文件夹。把下面这段话发给它。首次准备会下载工具和中文字体。优先使用本机已有的浏览器，缺少时可能还需下载渲染浏览器，建议课前准备。
+
+```text
+我是新手，请帮我安装口播课堂。
+从 https://github.com/naive-kun/naive-video-skill 获取 v3.0.0，
+先读 README 和 references/classroom.md，按 tools/student.py 的复制安装方式操作。
+先检查是否已安装，保留旧版。按我的操作系统检查环境，缺什么先说明并征得同意。
+帮我完成依赖准备并实际生成 10 秒示范 MP4，打开选镜页。
+没跑出视频就告诉我卡在哪。轮到我操作时一次只说一个动作。
+不要上传我的素材或调用付费服务。
+```
+
+看到能播放的 10 秒动画、中文字幕和人物让位，表示基础渲染可用。示范人物是插画。真人分割另有本地模型，需要用你自己的素材试一次。若学校网络访问 GitHub 困难，请老师提前发同版本 ZIP，解压后在 Codex 里打开该目录，让它从本地安装。
+
+## 换成自己的视频
+
+把剪好的视频放进一个新文件夹。已有 SRT 字幕也一起放进去。在 Codex 打开这个文件夹并新建会话，发送：
+
+```text
+用 $talking-head-video-pipeline 口播课堂包装这个文件夹里的视频。
+先核对文件名和时长，保留原片、人声和音乐。
+按我说的话挑两三个合适的镜头，先做前 20 秒的可播放预览。
+能用真人蒙版就试试字在人后，做不到请说明原因。等我看完再继续。
+```
+
+- 有好几条视频时，直接把想剪的那条拖进会话。没有字幕时，Codex 会先核对本地转写能力。
+- 想自己挑效果，打开安装目录下的 `examples/effects.html`。从 GitHub 网页直接点 HTML 看到的是源码，下载解压后双击打开即可。选好后复制口令给 Codex。
+- 只改一处时可以说「保留别的地方，开头推近一点」。看过试片后说「做整版预览」，看过整版再说「确认，按原画质出成片」。
+- 技能列表里应只有一个 `talking-head-video-pipeline`。找不到时先重启 Codex，别重复装。
+
+## 课堂版有什么
+
+| 你想做什么 | 模板动作 |
+|---|---|
+| 同时提到多个工具 | 图标或短词落下、相撞、弹开 |
+| 强调一个问题 | 人物后面出大字、轻推近再拉回 |
+| 解释步骤或数字 | 人物缩到角落、分步列表、数字递增 |
+| 对照两个观点 | 左右分拍揭晓 |
+| 切换话题或展示截图 | 章节提示、完整原图展示 |
+
+模板使用通用配色和独立示范，支持常规 16:9、9:16 恒定帧率素材。真实标识、截图由使用者提供。人像模型适合单人近景。未开启分割时用普通图文布局和矩形窗口。自定义画幅、内嵌字幕、复杂商业片可走下方通用流程。原始音轨以导出验收为准，预览可能重编码。
+
+## 老师与助教
+
+先把同一份代码放进 **独立的下载目录**。下一次升级用新包重跑安装，确认后加 `--upgrade`，旧安装先归档。以下命令供排查，学员可直接让 Codex 执行。Windows 原生用 `py -3.12` 替换 `python3`，不要求 Bash。
+
+```bash
+python3 tools/student.py install
+python3 tools/student.py doctor
+# 用户同意下载后再执行
+python3 tools/student.py prepare
+python3 tools/classroom.py demo --output "./课堂自测"
+# 可选：需另行同意本地安装分割依赖和下载模型
+python3 tools/student.py prepare --person
+```
+
+推荐 Python 3.12，Node.js 22+ 和 npm、FFmpeg、ffprobe。课堂运行时放在 `~/.naive-video/runtime/3.0.0`，不要把个人素材放入技能目录。自测输出需选一个不存在的新目录。安装完成、示范能播、真人效果通过、用户验收、正式发布分别确认。系统工具与 Codex 本身可能涉及各自费用和联网要求；这个模板无需购买额外动效账号。
+
+---
+
+## 原有通用流程
+
+习惯旧版命令的用户可以保留 Bash 安装方式。与上面的学员安装方式二选一。
 
 ```bash
 git clone https://github.com/naive-kun/naive-video-skill.git
 cd naive-video-skill
 bash install.sh --codex
 ```
-
-安装后重启 Codex，或新建一个任务。
 
 ### WorkBuddy 用户
 
@@ -26,11 +86,11 @@ talking-head-video-pipeline
 
 初始化、粗剪、字幕、设计、预览和导出都是这个技能内部的工作流，不会再显示成十几个独立开关。如果旧版已经出现多个 `naive-video-*` 技能，请在 WorkBuddy 里停用或卸载这些旧条目，只保留 `talking-head-video-pipeline`；更新后的仓库不会再次创建它们。
 
-### 2. 在素材目录打开 Codex
+### 在素材目录打开 Codex
 
 把原视频放在任意本地目录，然后在该目录打开 Codex。你不需要先创建工程。
 
-### 3. 只说这一句
+### 通用流程启动口令
 
 ```text
 用 $talking-head-video-pipeline 初始化视频项目，这是我的口播视频：<视频路径>
@@ -103,7 +163,7 @@ Skill 会检查环境、读取视频参数、询问最少量的风格问题，�
 
 公开安装只会出现一个根 Skill。初始化、粗剪、字幕、设计、预览、导出等步骤是它内部按需读取的工作流，不会在 WorkBuddy 里展开成一排独立技能。完整示例见 [examples/prompts.md](examples/prompts.md)。
 
-## 安装选项
+## 旧版 Bash 安装选项
 
 ```bash
 bash install.sh --codex          # 默认：符号链接，更新仓库后立即生效
@@ -310,9 +370,9 @@ qa/
 
 状态文件让新任务知道已经做到字幕、预览还是导出阶段。渲染中断时，Skill 会先检查进度和产物，不会无故推倒重来。
 
-## 先关键帧，再动态预览
+## 先核对构图，再做动态预览
 
-第一次使用、新风格或逻辑关系复杂时，Skill 会先生成一组代表性关键帧：开场、每个主要逻辑组的峰值、信息最密集画面、截图/演示/PiP、主要转场和结尾。关键帧先检查构图、字体、层级和遮挡；通过后才制作完整动态预览。静态通过不代表动效时间已经通过，动态预览仍然需要确认。
+第一次使用、新风格或逻辑关系复杂时，Skill 会先检查代表性构图：开场、每个主要逻辑组的峰值、信息最密集画面、截图/演示/PiP、主要转场和结尾。允许静态审查时使用关键帧；用户或个人偏好明确不抽帧时，不生成截图、不强制关键帧审查，改用 DOM 几何、时间轴检查及必要的短视频。构图检查通过不代表动效时间已经通过，动态预览仍然需要确认。
 
 修改时推荐这样说：
 
@@ -363,7 +423,7 @@ naive-video-skill/
 ├── references/              # 状态、质量、视觉规则、精选镜头包及内部工作流
 ├── templates/               # 项目初始化模板
 ├── migrations/              # 状态 schema 迁移
-├── tools/                   # 无第三方依赖的检查与初始化工具
+├── tools/                   # 检查、初始化和课堂工具，分割依赖按需安装
 ├── scripts/                 # 安装、体检入口
 ├── tests/                   # 干净环境冒烟测试
 └── agents/openai.yaml
@@ -377,4 +437,4 @@ Naive Video Skill is a beginner-first, stateful Codex workflow for talking-head 
 
 ## License
 
-MIT
+仓库原创代码使用 MIT 许可。外部运行依赖按各自条款使用。运行时按需获取 [HyperFrames](https://www.npmjs.com/package/hyperframes)、[GSAP](https://gsap.com/standard-license/)、[Noto Sans SC](https://fontsource.org/fonts/noto-sans-sc)、[MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter)。不得把他人的人像、标识或私密项目当作公开样例。

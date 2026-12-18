@@ -37,10 +37,10 @@ Require G0, G1 when captions are used, and G2. If G2 is incomplete, return to th
 8. Use only GSAP capabilities already present. Prefer core plus only the required production plugins. If a plugin is unavailable, apply the recipe's no-plugin fallback and keep the preview working.
 9. Reduce motion density during evidence screenshots and demos.
 10. Use the user's requested PiP or mask geometry. Preserve main audio.
-11. For a first project, new style, reasoning-heavy layout, or user-requested staged review, render static keyframes before a full preview. Cover the opening, every major logic-group peak, the densest state, all evidence/PiP layouts, major transitions, and the ending. Record paths and status in `qa/KEYFRAME_REVIEW.md`.
-12. Resolve static composition, font, hierarchy, and occlusion failures before spending time on a complete preview. Static approval does not approve timing.
+11. For a first project, new style, reasoning-heavy layout, or user-requested staged review, check representative compositions before a full preview. Cover the opening, every major logic-group peak, the densest state, all evidence/PiP layouts, major transitions, and the ending. When still-image review is permitted, record it in `qa/KEYFRAME_REVIEW.md`. If the request or active profile declines it, use DOM geometry/seek checks and, where necessary, a short video; do not generate screenshots or extracted-frame images. A changed risk level does not cancel that preference.
+12. Resolve composition, font, hierarchy, and occlusion failures before spending time on a complete preview. Geometry checks do not prove pixel appearance, and still-image approval does not approve timing; state the method used honestly.
 13. Run HyperFrames lint and inspect commands when available.
-14. Build the dynamic preview only after the keyframe gate passes or the user explicitly skips it. Inspect every insert boundary, logic-group accumulation/exit, demo start/end, PiP transition, and final callout. Also inspect the computed font family and weight, caption line count, text baseline, longest label, and container alignment at representative states.
+14. Build the dynamic preview after the permitted composition checks pass. The existence of an unused keyframe template is not a blocker under a no-stills preference. Inspect every insert boundary, logic-group accumulation/exit, demo start/end, PiP transition, and final callout. Also inspect the computed font family and weight, caption line count, text baseline, longest label, and container alignment at representative states.
 15. Start the official preview service and verify the URL responds.
 16. Write the URL to state and set stage to `preview_ready`; approval remains pending.
 

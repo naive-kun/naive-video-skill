@@ -177,6 +177,10 @@ install_target() {
 }
 
 if [[ "$TARGET" == "codex" || "$TARGET" == "all" ]]; then
+  if [[ -e "$HOME/.agents/skills/$ROOT_SKILL" || -L "$HOME/.agents/skills/$ROOT_SKILL" ]]; then
+    echo "A student installation exists. Use python3 tools/student.py install --upgrade from the new checkout."
+    exit 2
+  fi
   install_target "Codex" "$HOME/.codex/skills"
 fi
 if [[ "$TARGET" == "claude" || "$TARGET" == "all" ]]; then

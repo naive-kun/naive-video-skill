@@ -88,13 +88,14 @@ When a screenshot reference is used, project-local `STYLE_REFERENCE.md` must rec
 
 Pass when:
 
-- for first-use, new-style, reasoning-heavy, or user-requested staged review, `qa/KEYFRAME_REVIEW.md` covers the opening, major logic-group peaks, densest state, evidence/PiP layouts, transitions, and ending; requested static changes are resolved before full preview
+- for first-use, new-style, reasoning-heavy, or user-requested staged review, review opening, logic-group peaks, densest state, evidence/PiP, transitions and ending; use `qa/KEYFRAME_REVIEW.md` only when still-image review is permitted, otherwise record DOM/seek or short-video checks without screenshots
 - the official preview service is reachable
 - main video and audio stay synchronized
 - GSAP is present and the timeline is seekable
 - evidence text remains readable
 - no card, caption, or PiP covers a protected region
 - requested demos actually play rather than freeze on one frame
+- insert counts, simultaneous/sequential order, holding intervals and restoration match the plan; visible nodes are checked after ancestor clipping and opacity, not merely counted in the DOM
 - preview uses a proxy only as a preview asset
 - every planned semantic node is implemented with its declared recipe or documented fallback
 - `energetic` does not consist only of subtitles and a recurring corner card, and meets the duration-aware coverage check
@@ -128,7 +129,9 @@ Pass when:
 - audio stream exists and comes from the intended master source
 - the final was composed from original-quality source media, not a low-resolution preview proxy
 
-If the user declines visual frame checks, perform only parameter checks and say so.
+Run final-build geometry checks and the hash-bound delivery procedure in [final-delivery.md](final-delivery.md). The state tool rejects `final_ready` without current evidence, including with `--force`. Decoder success or a resolution tag alone does not establish correct composition.
+
+If the user declines still-image checks, do not extract frames, generate contact sheets, or require a static review. Continue non-image checks (actual final-build DOM geometry, layer counts, seek behavior, complete decode and audio verification), and report limits honestly. Numeric pixel sampling or short-video comparisons are targeted diagnostics for observed failures, not a mandatory new image-review workflow.
 
 ## G6 Learning Gate (Optional After Delivery)
 

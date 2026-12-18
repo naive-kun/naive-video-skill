@@ -32,23 +32,23 @@ Use only when the rendered video is already at the requested final resolution. D
 
 ```bash
 ffmpeg -hide_banner -y \
-  -i "<preview_render.mp4>" \
+  -i "<full_resolution_render.mp4>" \
   -i "<timeline_video>" \
   -map 0:v:0 -map 1:a:0 \
-  -vf "fps=30,format=yuv420p" \
-  -c:v h264_videotoolbox -b:v 42000k -maxrate 52000k -bufsize 84000k \
-  -c:a aac -b:a 192k -movflags +faststart \
+  -c copy -movflags +faststart \
   "<output_4k.mp4>"
 ```
 
+This is a lossless remux when video and original audio codecs are already suitable. If encoding is required, explicitly choose the target/source frame rate and quality; never inherit a fixed 30fps or preview-quality example for a 60fps final. Keeping demo sound requires the approved mixed master as audio input, not replacing main speech with the demo track.
+
 ## Stable Overlay Pipeline
 
-Prefer this when the source is already high-quality 4K, HEVC/Main10, or the user explicitly wants the original video preserved as the base.
+Keep an already approved, functioning render route. Consider this fallback when the motion renderer demonstrably cannot handle original-quality media, or when the approved project already uses this separation. A 4K/HEVC source alone is not a reason to change pipelines.
 
 1. Render motion graphics as transparent overlay frames or a transparent MOV/WebM if supported.
 2. Use the approved full-quality timeline video as input 0.
 3. Overlay graphics on top.
-4. Map original audio.
+4. Map original audio, or the approved full-length mixed reference when demo sound is retained alongside continuous speech.
 
 Conceptual filter:
 
@@ -56,7 +56,7 @@ Conceptual filter:
 [timeline_video][overlay_rgba] overlay=0:0:format=auto
 ```
 
-When the timeline video is 4K HEVC/Main10, this is the preferred path: render only transparent graphics in the motion renderer, composite over the approved full-quality timeline base with ffmpeg, and map its audio.
+This separation lets a motion renderer produce only graphics while ffmpeg decodes the full-quality base. Verify that the resulting composition preserves all approved layers and the intended master audio.
 
 Do not add `-shortest` as a convenience when full master-audio preservation matters. Verify the intended timeline duration and audio packets instead of silently truncating one stream.
 

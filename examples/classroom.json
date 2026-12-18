@@ -1,0 +1,10 @@
+{
+  "accent": "#62E2C0",
+  "events": [
+    {"type":"rain","start":0.04,"end":1.95,"items":["Aa","01","AI","Go","Lab","Hi","02","Q"]},
+    {"type":"behind","start":2,"end":3.88,"items":["起","点"]},
+    {"type":"punch","start":4,"end":5.32,"zoom":1.08},
+    {"type":"aside","start":5.4,"end":8.01,"title":"试做记录","items":["先试一次","收到反馈","再改一版"]},
+    {"type":"compare","start":8.1,"end":9.9,"items":["提问","行动"]}
+  ]
+}

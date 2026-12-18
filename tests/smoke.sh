@@ -5,6 +5,12 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)
 TMP_DIR="$(mktemp -d)"
 
 python3 -m py_compile "$ROOT_DIR"/tools/*.py
+python3 -m unittest discover -s "$ROOT_DIR/tests" -p 'test_*.py'
+if command -v node >/dev/null 2>&1; then
+  node --test "$ROOT_DIR/tests/export_layout_check.test.js"
+else
+  echo 'SKIP: DOM helper unit tests require Node.js' >&2
+fi
 python3 "$ROOT_DIR/tools/validate_skill.py" "$ROOT_DIR"
 test "$(find "$ROOT_DIR" -name SKILL.md -not -path '*/.git/*' | wc -l | tr -d ' ')" = "1"
 
@@ -136,6 +142,7 @@ if python3 "$ROOT_DIR/tools/gsap_check.py" "$TMP_DIR/gsap-mixed"; then
 fi
 
 python3 "$ROOT_DIR/tools/shotcraft_catalog.py" \
+  --root "$TMP_DIR/not-installed-shotcraft" \
   --semantic list --density balanced --json > "$TMP_DIR/shotcraft-reference.json"
 grep -q '"card": "list-reveal"' "$TMP_DIR/shotcraft-reference.json"
 grep -q '"availability": "reference-only"' "$TMP_DIR/shotcraft-reference.json"

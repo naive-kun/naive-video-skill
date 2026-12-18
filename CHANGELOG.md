@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0
+
+- Added Chinese classroom onboarding, a copy installer with rollback, versioned dependencies, a real 10-second smoke render and a standalone visual picker.
+- Added eight editable effects, optional local single-person segmentation, a 20-second sample, full preview and native-size build support.
+- Hardened final delivery with viewport, layer visibility, full-decode, audio-packet and input-hash verification. Existing project schema 1.0 is retained. Historical exports are not rewritten.
+- The shell doctor no longer reports a complete environment when Node or npm is missing. The classroom doctor checks the actual versioned runtime.
+- See [the classroom guide](references/classroom.md) before installing additional components.
+
 ## 2.4.0
 
 - Added an optional ShotCraft shot-reference adapter without replacing the native state machine, semantic recipes, HyperFrames + GSAP preview, master-audio clock, or export path.

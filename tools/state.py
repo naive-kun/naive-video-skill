@@ -9,6 +9,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from final_delivery_check import INPUT_OUTPUT_FIELDS, check_final_delivery, validate_target
+
 
 STAGES = (
     "initialized",
@@ -60,8 +62,21 @@ def build_parser() -> argparse.ArgumentParser:
     output.add_argument("name")
     output.add_argument("path")
 
+    target = subparsers.add_parser("export-target", help="Record the requested target before export")
+    target.add_argument("--width", required=True, type=int)
+    target.add_argument("--height", required=True, type=int)
+    target.add_argument("--fps", required=True, help="Frame rate, preferably a fraction such as 30000/1001")
+    target.add_argument("--duration", required=True, type=float)
+
     working_video = subparsers.add_parser("working-video")
     working_video.add_argument("path")
+
+    audio_mix = subparsers.add_parser("audio-mix", help="Record an already user-approved complete audio reference")
+    audio_mix.add_argument("--path", required=True)
+    audio_mix.add_argument("--reason", required=True, help="Explain retained narration and unchanged timeline")
+    audio_mix.add_argument("--approved", required=True, action="store_true",
+                           help="Record explicit user authorization; this flag does not obtain consent")
+    subparsers.add_parser("audio-original", help="Restore audio from the current timeline base")
 
     style = subparsers.add_parser("style")
     style.add_argument("name")
@@ -86,6 +101,10 @@ def main() -> int:
         print(json.dumps(state, ensure_ascii=False, indent=2))
         return 0
 
+    if args.command in {"audio-mix", "audio-original"} and state.get("stage") == "final_ready":
+        print("ERROR: regress the stage before changing delivered audio", file=sys.stderr)
+        return 2
+
     if args.command == "stage":
         current = state.get("stage", "initialized")
         if current not in STAGES:
@@ -94,6 +113,11 @@ def main() -> int:
         if STAGES.index(args.value) < STAGES.index(current) and not args.force:
             print("ERROR: stage regression requires --force", file=sys.stderr)
             return 2
+        if args.value == "final_ready":
+            errors = check_final_delivery(project, state)
+            if errors:
+                print("ERROR: final delivery gate failed: " + "; ".join(errors), file=sys.stderr)
+                return 2
         state["stage"] = args.value
 
     elif args.command == "approval":
@@ -110,6 +134,15 @@ def main() -> int:
     elif args.command == "output":
         state.setdefault("outputs", {})[args.name] = args.path
 
+    elif args.command == "export-target":
+        target = {"width": args.width, "height": args.height, "fps": args.fps, "duration": args.duration}
+        try:
+            validate_target(target)
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+        state["export_target"] = target
+
     elif args.command == "working-video":
         working = Path(args.path).expanduser().resolve()
         if not working.exists() or not working.is_file():
@@ -117,13 +150,54 @@ def main() -> int:
             return 2
         state["working_video"] = str(working)
         state["master_audio"] = "working_video"
+        state.pop("audio_policy", None)
+        state.pop("audio_mix_approval", None)
         state.setdefault("outputs", {})["rough_cut"] = str(working)
+
+    elif args.command == "audio-mix":
+        reference = Path(args.path).expanduser().resolve()
+        if not reference.is_file() or reference.stat().st_size == 0:
+            print(f"ERROR: complete audio reference is missing or empty: {reference}", file=sys.stderr)
+            return 2
+        if not args.reason.strip():
+            print("ERROR: audio mix reason must not be empty", file=sys.stderr)
+            return 2
+        state["master_audio"] = str(reference)
+        state["audio_policy"] = "approved_mix"
+        state["audio_mix_approval"] = {
+            "status": "approved", "approved_at": now_iso(), "reason": args.reason.strip(),
+        }
+
+    elif args.command == "audio-original":
+        selector = "working_video" if state.get("working_video") else "main_video"
+        value = state.get(selector)
+        if not isinstance(value, str) or not value.strip():
+            print(f"ERROR: {selector} is not recorded", file=sys.stderr)
+            return 2
+        reference = Path(value).expanduser()
+        reference = (reference if reference.is_absolute() else project / reference).resolve()
+        if not reference.is_file() or reference.stat().st_size == 0:
+            print(f"ERROR: timeline audio source is missing or empty: {reference}", file=sys.stderr)
+            return 2
+        state["master_audio"] = selector
+        state.pop("audio_policy", None)
+        state.pop("audio_mix_approval", None)
 
     elif args.command == "style":
         state.setdefault("style_profile", {})[args.name] = args.value
 
     elif args.command == "error":
         state["last_error"] = None if args.clear else args.message
+
+    # Do not silently leave an already delivered state pointing at a new artifact.
+    affects_delivery = (args.command in {"export-target", "working-video", "approval"} or
+                        (args.command == "output" and args.name in
+                         {"final", "final_video", "final_verification", *INPUT_OUTPUT_FIELDS}))
+    if state.get("stage") == "final_ready" and affects_delivery:
+        errors = check_final_delivery(project, state)
+        if errors:
+            print("ERROR: revise the stage before changing delivered artifacts: " + "; ".join(errors), file=sys.stderr)
+            return 2
 
     save(path, state)
     print(f"Updated: {path}")

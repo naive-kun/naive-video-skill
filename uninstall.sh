@@ -65,6 +65,9 @@ archive_from() {
 
 if [[ "$TARGET" == "codex" || "$TARGET" == "all" ]]; then
   archive_from "$HOME/.codex/skills"
+  if [[ -e "$HOME/.agents/skills/$ROOT_SKILL" || -L "$HOME/.agents/skills/$ROOT_SKILL" ]]; then
+    archive_from "$HOME/.agents/skills"
+  fi
 fi
 if [[ "$TARGET" == "claude" || "$TARGET" == "all" ]]; then
   archive_from "$HOME/.claude/skills"

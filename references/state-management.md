@@ -73,8 +73,12 @@ python3 tools/state.py --project <project_dir> stage captions_ready
 python3 tools/state.py --project <project_dir> approval approved --url <preview_url>
 python3 tools/state.py --project <project_dir> output final <final_video>
 python3 tools/state.py --project <project_dir> working-video <approved_rough_cut>
+python3 tools/state.py --project <project_dir> audio-mix --path <full_mixed_reference> --reason '<authorized mix preserving speech and timing>' --approved
+python3 tools/state.py --project <project_dir> audio-original
 ```
 
 Stage regression requires `--force` and should be used only for a revision or a failed downstream gate.
+
+New `final_ready` transitions additionally require `export_target` and a current `outputs.final_verification` report. See [final-delivery.md](final-delivery.md) for production commands, exact-master/mixed-master handling and the single-final rule. `--force` cannot bypass this gate. Historical state files remain readable and are not migrated merely by installing this update.
 
 Post-delivery retrospectives do not add a production stage. Record `VIDEO_RETRO.md` as `outputs.retro` while leaving a completed project at `final_ready`.

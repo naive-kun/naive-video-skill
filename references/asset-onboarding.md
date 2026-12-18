@@ -45,6 +45,10 @@ For each asset:
 - Keep screenshot body text, product UI, faces, and user-marked regions readable.
 - Do not crop key evidence or cover it with captions and cards.
 - Muting an inserted video does not mute the talking-head master audio.
+- Distinguish a visual overlay from a timeline splice. An exact-start complete demo normally overlays the unchanged main clock and plays its measured duration; do not silently trim, speed up, extend the timeline or shift later captions.
+- Keeping demo audio means a secondary mix beneath continuous speech unless replacement is explicitly requested. Keep an approved full-length audio reference for mixed exports; do not validate a mix against an unrelated source track.
+- Record expected simultaneous counts and per-image holding intervals. Two simultaneous images must both be visible; sequential images must not become tiny simultaneous thumbnails.
+- A no-popup interval suppresses decorative semantic cards, not main captions. Embedded demo subtitles do not implicitly authorize hiding main captions.
 - A demo video must visibly advance; a frozen first frame is not a valid insert.
 - Use a deterministic GSAP enter and exit attached to the video timeline.
 

@@ -44,9 +44,9 @@ check_optional() {
 check_required python3
 check_required ffmpeg
 check_required ffprobe
-check_optional node
-check_optional npm
-check_optional npx
+check_required node
+check_required npm
+check_required npx
 check_optional whisper
 
 echo
@@ -59,5 +59,5 @@ if [[ "$missing_required" -eq 1 ]]; then
   exit 1
 fi
 
-echo "Required environment is ready."
+echo "Base commands found. This does not certify rendering. Run python3 tools/student.py doctor and the classroom demo."
 echo "Next: initialize a project with the main skill or run tools/bootstrap.py."
