@@ -22,12 +22,13 @@ class GalleryTests(unittest.TestCase):
     def test_package(self):
         result = self.run_cli("--check")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for count in ("20 条", "124 张", "150 个"):
+        for count in ("28 条", "124 张", "150 个"):
             self.assertIn(count, result.stdout)
-        result = self.run_cli("v03", "P001", "R01", "P150")
+        result = self.run_cli("v03", "P001", "R01", "R10", "P150")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertLess(result.stdout.index("[V03]"), result.stdout.index("[P001]"))
         self.assertIn("[R01]", result.stdout)
+        self.assertIn("motion_field.js", result.stdout)
         self.assertIn("[P150]", result.stdout)
 
     def test_export_order_and_version(self):

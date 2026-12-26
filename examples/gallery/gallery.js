@@ -43,7 +43,7 @@ const shotList=catalog.cards.flatMap(c=>c.previews.map(([key,name,path])=>{
 }));
 // Put contrasting movements next to each other in the overview. The two
 // source tabs keep their original order and IDs.
-const featured=['V03','S01','S04','H03','V01','S02','V04','H02','S03'];
+const featured=['R04','V03','R05','S01','R08','R09','S04','H03','R10','R06','R07','R11'];
 const rank=o=>featured.includes(o.key)?featured.indexOf(o.key):featured.length;
 const all=[...demoList.slice().sort((a,b)=>rank(a)-rank(b)),...shotList];
 const items=new Map(all.map(o=>[o.key,o]));
@@ -343,7 +343,7 @@ function openPlayer(o){
  let links=clip?link('原版视频（联网）',o.online)+link('镜头配方',catalog.source.split('gallery/api/')[0]+o.recipe.source)+link('在线画廊',catalog.gallery+'#'+o.recipe.name):
   n.links.map(l=>link(l.label,l.url)).join('')+(n.recipe?link('在线画廊',catalog.gallery+'#'+n.recipe):'');
  const src=clip?(o.cached?'Shotcraft · 本地预览':o.url?'Shotcraft · 原站视频':'配方示意 · 独立绘制 · 5 秒'):o.url?'本地参考片段':'原创中文示范 · 5 秒';
- const hint=clip?'离线示意用于看动作，和原版画面有差别。联网时仅从 Shotcraft 读取所选短片。':o.url?'参考来源 · '+esc(o.source):'根据 '+esc(o.source)+' 的方法重新绘制。'+(cues[o.id]?' 点扬声器试听本地模拟音效。':' 本段为无声示范。');
+ const hint=clip?'离线示意用于看动作，和原版画面有差别。联网时仅从 Shotcraft 读取所选短片。':o.url?'参考来源 · '+esc(o.source):'参考来源 · '+esc(o.source)+'。'+(cues[o.id]?' 点扬声器试听本地模拟音效。':' 本段为无声示范。');
  const swap=clip&&!o.cached?'<button id="online" class="btn">'+(o.url?'切回离线示意':'对照原版（联网）')+'</button>':'';
  $('detail').innerHTML='<div class="detailgrid"><section class="left"><div id="player" class="player" style="cursor:pointer">'+
  (o.url?'<video id="largeVideo" playsinline muted loop></video>':'<canvas width="1280" height="720" id="largeCanvas"></canvas>')+

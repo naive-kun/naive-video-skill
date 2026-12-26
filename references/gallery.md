@@ -26,7 +26,7 @@ python3 tools/gallery.py --check
 
 ## 可复用的绘制接口
 
-调用方可把 [render.js](../examples/gallery/render.js) 和所选编号对应的绘制模块放进项目工作副本，按需要替换示意文案、数据与图形。保持安装目录不变。R、S 对应 motion_shots.js，H 对应 motion_launch.js，V 对应 motion_vibe.js。P001–050、P051–100、P101–150 分别对应 studies-a.js、studies-b.js、studies-c.js。
+调用方可把 [render.js](../examples/gallery/render.js) 和所选编号对应的绘制模块放进项目工作副本，按需要替换示意文案、数据与图形。保持安装目录不变。R01–R03 和 S 对应 motion_shots.js，R04–R11 对应 motion_field.js，H 对应 motion_launch.js，V 对应 motion_vibe.js。P001–050、P051–100、P101–150 分别对应 studies-a.js、studies-b.js、studies-c.js。
 
 例如在项目页面中先加载 studies-b.js 和 render.js，准备一块 16∶9 画布。在已有可定位的时间轴上使用以下方式显示 P064 的中间帧。
 

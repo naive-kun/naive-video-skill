@@ -44,8 +44,9 @@ def load_gallery(folder: Path, check=False):
             raise ValueError(f"无效或重复的示范编号 {code}")
         if not all(note[field].strip() for field in ("title", "use", "adapt", "source", "limit")):
             raise ValueError(f"{code} 缺少改编说明")
+        module = "motion_field" if code.startswith("R") and int(code[1:]) >= 4 else modules[code[0]]
         entries[code] = (None, f'{note["title"]} · {note["source"]}\n'
-                         f'  用途  {note["use"]}\n  改编  {note["adapt"]}\n  注意  {note["limit"]}\n  离线示意  examples/gallery/{modules[code[0]]}.js')
+                         f'  用途  {note["use"]}\n  改编  {note["adapt"]}\n  注意  {note["limit"]}\n  离线示意  examples/gallery/{module}.js')
     tips = {n["recipe"]: n["adapt"] for n in data["notes"] if n.get("recipe")}
     for card in cards:
         name, group = card["name"], card["category"]
@@ -76,7 +77,7 @@ def load_gallery(folder: Path, check=False):
                 file = folder / "media" / f"{key}.{ext}"
                 if not file.is_file() or not file.stat().st_size:
                     raise ValueError(f"本地预览文件缺失或为空 {file.name}")
-        for asset in ("index.html", "gallery.css", "gallery.js", "motion_shots.js",
+        for asset in ("index.html", "gallery.css", "gallery.js", "motion_shots.js", "motion_field.js",
                       "motion_launch.js", "motion_vibe.js", "render.js", "studies-a.js",
                       "studies-b.js", "studies-c.js", "NOTICE.md", "SHOTCRAFT-LICENSE.txt"):
             file = folder / asset

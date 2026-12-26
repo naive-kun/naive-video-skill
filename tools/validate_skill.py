@@ -224,7 +224,7 @@ def validate(root: Path) -> list[str]:
         root / "examples" / "effects.html",
         *(root / "examples" / "gallery" / name for name in (
             "index.html", "gallery.css", "gallery.js", "data.js", "render.js",
-            "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
+            "motion_field.js", "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
             "studies-b.js", "studies-c.js", "SHOTCRAFT-LICENSE.txt", "NOTICE.md",
         )),
         root / "tools" / "design_check.py",

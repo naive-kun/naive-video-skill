@@ -14,4 +14,4 @@ Copyright 2026 Wei Yihao
 
 ## 其他参考
 
-S 系列参考上述镜头文档，H 系列参考 [HyperFrames Launches](https://github.com/heygen-com/hyperframes-launches)，V 系列参考 [Vibe Motion](https://github.com/vibe-motion/skills)，R 系列为口播构图练习。各演示均用本项目的图形、文字和浏览器绘图代码重做。参考链接不代表相关项目对本工具的认可或担保。
+S 系列参考上述镜头文档，H 系列参考 [HyperFrames Launches](https://github.com/heygen-com/hyperframes-launches)，V 系列参考 [Vibe Motion](https://github.com/vibe-motion/skills)，R 系列为口播构图练习，其中 R04–R11 分析影视飓风公开作品的镜头手法，在详情页标明原作链接。各演示均用本项目的图形、文字和浏览器绘图代码重做。参考链接不代表相关项目对本工具的认可或担保。

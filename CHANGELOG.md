@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1
+
+- Added eight original offline studies for presenting and live-action footage (R04–R11), including a focus window, a persistent chapter title and a record that turns to face the viewer. There are now 28 Chinese demonstrations and 150 recipe variants. The existing IDs and the eight classroom presets are unchanged.
+
 ## 3.1.0
 
 - Added a searchable, offline motion gallery with 20 Chinese demonstrations and 150 original animated studies organized around 124 Shotcraft references. Compare, scrub, replay and export selections in order. Original media stays on the upstream site.

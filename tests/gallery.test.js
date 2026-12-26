@@ -24,7 +24,7 @@ test('all gallery IDs draw with finite coordinates and valid gradient stops', ()
       ids.push('P' + String(++index).padStart(3, '0'));
     }
   }
-  assert.equal(ids.length, 170);
+  assert.equal(ids.length, 178);
   assert.deepEqual(Array.from(data.local), []);
   for (const id of ids) {
     let depth = 0, paints = 0;
@@ -34,6 +34,7 @@ test('all gallery IDs draw with finite coordinates and valid gradient stops', ()
     }};
     const ctx = new Proxy({
       globalAlpha: 1,
+      getTransform() { return {a: 1}; },
       save() { ++depth; },
       restore() { assert.ok(--depth >= 0, id); },
       measureText(s) { return {width: String(s).length * 12}; }
