@@ -46,6 +46,11 @@ class ClassroomTests(unittest.TestCase):
         self.assertFalse(target.is_symlink())
         self.assertEqual((target/"VERSION").read_text().strip(), student.VERSION)
         self.assertTrue((target/"examples/effects.html").is_file())
+        self.assertTrue((target/"examples/gallery/index.html").is_file())
+        subprocess.run([sys.executable, "-B", str(target/"tools/gallery.py"), "--check"],
+                       cwd=self.root, check=True)
+        self.assertEqual((target/"examples/gallery/data.js").read_bytes(),
+                         (ROOT/"examples/gallery/data.js").read_bytes())
         self.assertTrue((target/"templates/classroom.html").is_file())
         self.assertFalse((target/".git").exists())
         self.assertFalse(old.exists())

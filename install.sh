@@ -188,6 +188,7 @@ if [[ "$TARGET" == "claude" || "$TARGET" == "all" ]]; then
 fi
 
 echo
+echo "Open examples/gallery/index.html inside the installed Skill to choose motion references."
 echo "Install complete. Restart the agent if the skills do not appear."
 echo "Existing installations, if any, were preserved outside skill discovery under $SAFETY_HOME/backups/."
 echo "First prompt: 用 \$talking-head-video-pipeline 初始化视频项目，这是主视频：<path>"

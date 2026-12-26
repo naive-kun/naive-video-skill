@@ -29,7 +29,7 @@ WORKFLOW_FILES = (
     "retro.md",
     "migrate.md",
 )
-TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".js", ".html", ".swift", ".sh", ".csv"}
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".js", ".css", ".html", ".swift", ".sh", ".csv"}
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 RECURSIVE_FORCE_DELETE = re.compile(
     r"\b" + "r" + "m" + r"\s+-(?:[^\s]*r[^\s]*f|[^\s]*f[^\s]*r)\b"
@@ -219,6 +219,14 @@ def validate(root: Path) -> list[str]:
         root / "references" / "shotcraft-integration.md",
         root / "references" / "shotcraft-default-pack.md",
         root / "references" / "shotcraft-mapping.json",
+        root / "references" / "gallery.md",
+        root / "tools" / "gallery.py",
+        root / "examples" / "effects.html",
+        *(root / "examples" / "gallery" / name for name in (
+            "index.html", "gallery.css", "gallery.js", "data.js", "render.js",
+            "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
+            "studies-b.js", "studies-c.js", "SHOTCRAFT-LICENSE.txt", "NOTICE.md",
+        )),
         root / "tools" / "design_check.py",
         root / "tools" / "content_logic_check.py",
         root / "tools" / "gsap_check.py",

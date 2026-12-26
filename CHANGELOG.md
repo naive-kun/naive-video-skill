@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0
+
+- Added a searchable, offline motion gallery with 20 Chinese demonstrations and 150 original animated studies organized around 124 Shotcraft references. Compare, scrub, replay and export selections in order. Original media stays on the upstream site.
+- Added a read-only selection resolver and a seekable Canvas renderer for adapting the studies to a project. Both pickers link to each other. The eight classroom presets and the project schema are unchanged.
+- Added installation and gallery regression checks. See [the gallery guide](references/gallery.md) and [attribution](examples/gallery/NOTICE.md).
+
 ## 3.0.0
 
 - Added Chinese classroom onboarding, a copy installer with rollback, versioned dependencies, a real 10-second smoke render and a standalone visual picker.

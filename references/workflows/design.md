@@ -9,6 +9,7 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 - project state
 - SRT/CSV or transcript
 - user-specified inserts and timing
+- for selected gallery IDs or a TXT list, resolve [motion references](../gallery.md) before automatic motion planning. Preserve each selected ID and variant alongside its actual cue and proposed adaptation in EDIT_PLAN.md.
 - available screenshots, logos, and demo videos
 - explicit style reference or private profile when present
 

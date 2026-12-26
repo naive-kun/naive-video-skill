@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>动效画廊 · Naive Video Skill</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header><div class="wrap between">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#202520"/><path d="M6 26L14 10H19L11 26ZM14 26L22 10H27L19 26Z" fill="#c6f86b"/><circle cx="27" cy="23" r="3" fill="white"/></svg>Naive Video Skill</div>
+<div class="flex"><a class="templates" href="../effects.html">课堂模板 ↗</a><button id="about">来源说明</button><button class="btn dark" id="saved">已选 <b id="savedCount">0</b></button></div>
+</div></header>
+<main class="wrap">
+<div class="titlebar between"><div><h1>动效画廊</h1><p id="summary"></p></div>
+<div class="search"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="q" aria-label="搜索动效" placeholder="搜动效、场景、编号，如「遮挡」"><button id="clearSearch" aria-label="清空搜索" hidden>×</button></div>
+</div>
+<div class="between controls">
+<nav class="flex tabs" aria-label="选择素材范围"><button data-tab="all">全部</button><button data-tab="demo">中文示范</button><button data-tab="shot">配方示意</button></nav>
+<div class="flex"><span class="mono" id="match" aria-live="polite"></span><button class="btn" id="toggleAuto"></button></div>
+</div>
+<div class="between promo" id="savedActions" hidden><strong id="selTitle"></strong><div class="flex"><button class="btn" id="back">返回画廊</button><button class="btn" id="replay">一起重播</button><button class="btn" id="download">导出清单</button><button class="btn dark" id="copy2">复制清单</button></div></div>
+<div id="filters" role="group" aria-label="用途筛选"></div>
+<section id="grid" aria-label="动态预览">
+ <div class="empty">请保留画廊目录里的脚本和数据文件，并允许浏览器运行 JavaScript。</div>
+</section>
+<footer id="footer"></footer>
+</main>
+<div id="dock" class="flex" hidden><button id="viewSaved"></button><button class="btn lime" id="copy">复制清单</button></div>
+<div role="status" id="notice" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogtitle">
+ <div class="between dialogbar"><span class="mono" id="meta"></span><div class="flex">
+ <button class="icon" id="prev" aria-label="上一个"></button><button class="icon" id="next" aria-label="下一个"></button>
+ <button class="icon" id="close" aria-label="关闭"></button>
+ </div></div>
+ <div id="detail"></div>
+</dialog>
+<script src="data.js"></script>
+<script src="motion_shots.js"></script>
+<script src="motion_launch.js"></script>
+<script src="motion_vibe.js"></script>
+<script src="studies-a.js"></script>
+<script src="studies-b.js"></script>
+<script src="studies-c.js"></script>
+<script src="render.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

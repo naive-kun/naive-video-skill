@@ -76,6 +76,7 @@ def install(upgrade=False):
                 backup.rename(current[0])
             raise
     print("已复制安装", VERSION, target)
+    print("离线动效画廊：", target / "examples/gallery/index.html")
     print("请新建会话输入 $" + NAME + "。如果不可见，重启 Codex。还需运行 10 秒自测。")
 
 

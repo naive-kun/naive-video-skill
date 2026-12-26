@@ -1,15 +1,19 @@
 ---
 name: talking-head-video-pipeline
-description: 口播剪辑、视频包装与口播课堂。支持新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、图标掉落、人物蒙版、字在人后、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
+description: 口播剪辑、视频包装与口播课堂。支持动效画廊、选镜清单、新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、图标掉落、人物蒙版、字在人后、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
 ---
 
 # Talking Head Video Pipeline
 
 Turn raw or rough-cut talking-head footage into an approved working cut, editable captions, a motion-packaged preview, and a verified final export. Treat this file as the router and shared contract. Read only the routed internal workflow and references needed for the current stage.
 
+## 动效画廊 / Motion gallery
+
+For 动效库、选动效、打开画廊、选镜清单 or gallery IDs such as R01/P064, follow [the motion gallery guide](references/gallery.md). For browsing, open the installed [offline gallery](examples/gallery/index.html) directly. No render setup, uploads or provider downloads are needed. The [eight classroom presets](examples/effects.html) remain available separately. For a pasted selection or an exported list resolve the exact IDs and variants with `tools/gallery.py` and use the motion in the existing design and preview workflow. Never silently substitute a different shot.
+
 ## 口播课堂 / First session
 
-When the user asks for 口播课堂, first computer setup, an effects gallery, a 10-second self-test, a 20-second sample, or the bundled speaker effects, read [the classroom guide](references/classroom.md) first. Handle the setup and commands for the learner. Ask for one action at a time and resume prior work from project files. Do not change existing styles or restart an initialized project merely because this version has new presets.
+When the user asks for 口播课堂, first computer setup, a 10-second self-test, a 20-second sample, or the bundled speaker effects, read [the classroom guide](references/classroom.md) first. Handle the setup and commands for the learner. Ask for one action at a time and resume prior work from project files. Do not change existing styles or restart an initialized project merely because this version has new presets.
 
 - Treat repository installation, a playable synthetic demo, real segmentation, sample review, full review and export as different outcomes. Never report success based on dependency presence alone.
 - For a classroom project, use the existing state, design and coverage gates. Use the included generator to produce actual media. Pair each selected event with a spoken cue. Use only the user's approved local images. Use [the effect picker](examples/effects.html) or choose for them when no selection was made.

@@ -1,8 +1,18 @@
-# Naive Video Skill 3.0 · 口播课堂
+# Naive Video Skill 3.1 · 口播课堂与动效画廊
 
 把一段口播交给 Codex，先看 20 秒，再决定怎么改。新电脑上先做一次 10 秒自测，全程不需要学员自己敲命令。
 
-[下载 10 秒示范](examples/classroom-demo.mp4) · [选镜头页面](examples/effects.html) · [课堂操作手册](references/classroom.md) · [更新记录](CHANGELOG.md)
+[下载 10 秒示范](examples/classroom-demo.mp4) · [动效画廊](examples/gallery/index.html) · [8 个课堂模板](examples/effects.html) · [课堂操作手册](references/classroom.md) · [更新记录](CHANGELOG.md)
+
+## 先挑动作
+
+[下载 v3.1.0 整包](https://github.com/naive-kun/naive-video-skill/releases/download/v3.1.0/naive-video-skill-v3.1.0.zip)，解压后双击 `examples/gallery/index.html`。已经安装的用户可以直接说「打开动效画廊」。画廊能离线运行，无需先安装视频渲染环境。请保留整个解压目录，GitHub 网页里的 HTML 链接显示源码。
+
+1. 在 **20 段中文示范** 和 **150 个配方示意** 中搜索「口播」「转场」「对比」或编号。点画面放大、慢放、拖动进度。配方来自 [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft) 的 124 张卡，离线示意独立绘制。想看原站短片，点「对照原版（联网）」。
+2. 点「选用」，进「已选」并排比较，点「一起重播」。按选择顺序复制清单发给 Codex，也可导出 TXT 稍后拖进对话。
+3. 例如「用 R02 让人物退到角落，再用 P064 跟着我的口播逐条出清单，先给我看试片」。Skill 按编号读动作，用你的画面、文字和时码重做。想直接套用可编辑模板，点右上角「课堂模板」。
+
+[动效使用说明](references/gallery.md) · [来源与授权](examples/gallery/NOTICE.md)
 
 ## 第一次用，复制到 Codex
 
@@ -10,10 +20,10 @@
 
 ```text
 我是新手，请帮我安装口播课堂。
-从 https://github.com/naive-kun/naive-video-skill 获取 v3.0.0，
+从 https://github.com/naive-kun/naive-video-skill 获取 v3.1.0，
 先读 README 和 references/classroom.md，按 tools/student.py 的复制安装方式操作。
 先检查是否已安装，保留旧版。按我的操作系统检查环境，缺什么先说明并征得同意。
-帮我完成依赖准备并实际生成 10 秒示范 MP4，打开选镜页。
+帮我完成依赖准备并实际生成 10 秒示范 MP4，打开动效画廊。
 没跑出视频就告诉我卡在哪。轮到我操作时一次只说一个动作。
 不要上传我的素材或调用付费服务。
 ```
@@ -32,7 +42,7 @@
 ```
 
 - 有好几条视频时，直接把想剪的那条拖进会话。没有字幕时，Codex 会先核对本地转写能力。
-- 想自己挑效果，打开安装目录下的 `examples/effects.html`。从 GitHub 网页直接点 HTML 看到的是源码，下载解压后双击打开即可。选好后复制口令给 Codex。
+- 想直接选课堂模板，打开安装目录下的 `examples/effects.html`。它和动效画廊可以互相切换，两处清单分开复制。
 - 只改一处时可以说「保留别的地方，开头推近一点」。看过试片后说「做整版预览」，看过整版再说「确认，按原画质出成片」。
 - 技能列表里应只有一个 `talking-head-video-pipeline`。找不到时先重启 Codex，别重复装。
 
@@ -62,7 +72,7 @@ python3 tools/classroom.py demo --output "./课堂自测"
 python3 tools/student.py prepare --person
 ```
 
-推荐 Python 3.12，Node.js 22+ 和 npm、FFmpeg、ffprobe。课堂运行时放在 `~/.naive-video/runtime/3.0.0`，不要把个人素材放入技能目录。自测输出需选一个不存在的新目录。安装完成、示范能播、真人效果通过、用户验收、正式发布分别确认。系统工具与 Codex 本身可能涉及各自费用和联网要求；这个模板无需购买额外动效账号。
+推荐 Python 3.12，Node.js 22+ 和 npm、FFmpeg、ffprobe。课堂运行时放在 `~/.naive-video/runtime/3.1.0`，不要把个人素材放入技能目录。自测输出需选一个不存在的新目录。安装完成、示范能播、真人效果通过、用户验收、正式发布分别确认。系统工具与 Codex 本身可能涉及各自费用和联网要求；这个模板无需购买额外动效账号。
 
 ---
 
@@ -300,7 +310,7 @@ python3 tools/motion_plan_check.py <project-dir>/MOTION_PLAN.json
 
 它只匹配“字幕语义 + 原生 recipe_id”都一致的节点，会避开截图、演示、人脸和字幕安全区；数量上限不是完成指标，找不到合适节点时可以一个都不加。旧项目已有设计不会被升级过程自动改写。
 
-只有你明确想浏览或核验上游卡片时，才需要自行安装外部仓库：
+画廊浏览与按编号选镜都能离线完成。需要让工具从本地读取上游完整配方源码时，可以另外安装该仓库。
 
 ```bash
 git clone --depth 1 https://github.com/Vincentwei1021/video-shotcraft.git \
