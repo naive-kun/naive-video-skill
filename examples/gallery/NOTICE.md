@@ -15,3 +15,7 @@ Copyright 2026 Wei Yihao
 ## 其他参考
 
 S 系列参考上述镜头文档，H 系列参考 [HyperFrames Launches](https://github.com/heygen-com/hyperframes-launches)，V 系列参考 [Vibe Motion](https://github.com/vibe-motion/skills)，R 系列为口播构图练习，其中 R04–R11 分析影视飓风公开作品的镜头手法，在详情页标明原作链接。各演示均用本项目的图形、文字和浏览器绘图代码重做。参考链接不代表相关项目对本工具的认可或担保。
+
+## 人物与机械桌面
+
+R12–R19 使用项目原创的几何人物、纸单和机械装置。桌面物件接力、翻牌和换光的镜头语言参考[老坛 Lab 的公开作品](https://www.douyin.com/video/7724537817002528009)。没有使用原作者的画面、音乐、源代码或提示词原文。示例数字仅作演示。R14、R15 的可选三维工作页在本机使用用户提供的 Three.js，仓库不包含该第三方库。

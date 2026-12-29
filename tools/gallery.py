@@ -5,13 +5,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
+from fractions import Fraction
 from pathlib import Path
 
 GALLERY = Path(__file__).resolve().parents[1] / "examples" / "gallery"
 ASSIGNMENT = re.compile(r"\s*window\.MOTION_LIBRARY\s*=\s*(\{.*\})\s*;\s*", re.S)
 ROW = re.compile(r"\s*\d+\.\s*\[([^\]]+)\]\s*(.*)")
 KEY = re.compile(r"[（(]([a-zA-Z0-9_-]+)[）)]\s*$")
+LEGACY_ROW = re.compile(r"\s*\d+\.\s+([SRHV]\d{2}|P\d{3})\s+.+（[^（）]+）(?: · ([\w-]+))?\s*")
 # Adaptation suggestions by communication goal, independent of the upstream renderer.
 GUIDES = {
     "opening": "第一句亮明主题时入场，在正文开始前收住。",
@@ -44,9 +47,22 @@ def load_gallery(folder: Path, check=False):
             raise ValueError(f"无效或重复的示范编号 {code}")
         if not all(note[field].strip() for field in ("title", "use", "adapt", "source", "limit")):
             raise ValueError(f"{code} 缺少改编说明")
-        module = "motion_field" if code.startswith("R") and int(code[1:]) >= 4 else modules[code[0]]
+        module = modules[code[0]]
+        if code.startswith("R"):
+            number = int(code[1:])
+            if 12 <= number <= 19:
+                module = "motion_desk"
+            elif 4 <= number <= 11:
+                module = "motion_field"
+            elif not 1 <= number <= 3:
+                raise ValueError(f"无绘制模块的示范编号 {code}")
+        guide = ""
+        if module == "motion_desk":
+            guide = f'\n  动作  {note["motion"]}\n  制作  references/desk-motion.md'
+            if code in ("R14", "R15"):
+                guide += " · 可选三维场景 examples/desk-3d/build.py"
         entries[code] = (None, f'{note["title"]} · {note["source"]}\n'
-                         f'  用途  {note["use"]}\n  改编  {note["adapt"]}\n  注意  {note["limit"]}\n  离线示意  examples/gallery/{module}.js')
+                         f'  用途  {note["use"]}\n  改编  {note["adapt"]}\n  注意  {note["limit"]}\n  离线示意  examples/gallery/{module}.js{guide}')
     tips = {n["recipe"]: n["adapt"] for n in data["notes"] if n.get("recipe")}
     for card in cards:
         name, group = card["name"], card["category"]
@@ -77,7 +93,7 @@ def load_gallery(folder: Path, check=False):
                 file = folder / "media" / f"{key}.{ext}"
                 if not file.is_file() or not file.stat().st_size:
                     raise ValueError(f"本地预览文件缺失或为空 {file.name}")
-        for asset in ("index.html", "gallery.css", "gallery.js", "motion_shots.js", "motion_field.js",
+        for asset in ("index.html", "gallery.css", "gallery.js", "motion_shots.js", "motion_field.js", "motion_desk.js",
                       "motion_launch.js", "motion_vibe.js", "render.js", "studies-a.js",
                       "studies-b.js", "studies-c.js", "NOTICE.md", "SHOTCRAFT-LICENSE.txt"):
             file = folder / asset
@@ -94,6 +110,13 @@ def read_selection(path: Path):
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         match = ROW.fullmatch(line)
         if not match:
+            # Earlier desktop exports put the source in full-width parentheses.
+            legacy = LEGACY_ROW.fullmatch(line)
+            if legacy:
+                code, key = legacy.groups()
+                if code.startswith("P") != bool(key):
+                    raise ValueError(f"{code} 旧版清单缺少或多出配方版本名")
+                selection.append((code, key))
             continue
         code = match[1].upper()
         key = KEY.search(match[2]) if code.startswith("P") else None
@@ -117,20 +140,75 @@ def resolve(entries, selection):
     return "\n".join(lines)
 
 
+def cue_windows(selection, srt, spans, fps):
+    """Map explicit SRT numbers to half-open frame windows on a CFR timeline."""
+    from caption_check import parse_srt
+
+    if len(spans) != len(selection):
+        raise ValueError("请按清单顺序为每个镜头指定一组字幕序号")
+    try:
+        rate = Fraction(fps)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise ValueError("无效帧率，请用 30 或 30000/1001 等正数") from exc
+    if rate <= 0:
+        raise ValueError("帧率必须为正数")
+    cues = parse_srt(srt)
+    positions = {}
+    previous = 0
+    for i, cue in enumerate(cues):
+        if (cue.index in positions or cue.index <= 0 or not cue.text.strip()
+                or not math.isfinite(cue.start) or not math.isfinite(cue.end)
+                or cue.start < previous or cue.start >= cue.end):
+            raise ValueError(f"字幕 {cue.index} 重复、时间无效、重叠或缺少正文")
+        positions[cue.index] = i
+        previous = cue.end
+
+    def frame(t):
+        # SRT has millisecond resolution. Round once, using the same rule
+        # for adjacent boundaries so a cut never repeats or drops a frame.
+        return round(Fraction(round(t * 1000), 1000) * rate)
+
+    result = []
+    for (code, key), span in zip(selection, spans):
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?", span)
+        if not m:
+            raise ValueError(f"{code} 请用单句序号或首尾序号，如 3 或 4-6")
+        first, last = int(m[1]), int(m[2] or m[1])
+        if first not in positions or last not in positions or positions[first] > positions[last]:
+            raise ValueError(f"{code} 字幕范围不存在或倒序 {span}")
+        start = frame(cues[positions[first]].start)
+        end = frame(cues[positions[last]].end)
+        if end <= start or (result and start < result[-1]["end_frame_exclusive"]):
+            raise ValueError(f"{code} 时段短于一帧、重叠或顺序冲突，请核对选镜与原声")
+        result.append(dict(id=code, variant=key, cues=span,
+                           start_frame=start, end_frame_exclusive=end))
+    return {"fps": str(rate), "precision": "cue", "shots": result}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*", help="按顺序列出镜头编号，如 V03 P001")
     parser.add_argument("--file", type=Path, help="画廊导出的 UTF-8 文本清单")
     parser.add_argument("--check", action="store_true", help="检查画廊数据及本地预览文件")
+    parser.add_argument("--srt", type=Path, help="已校对的本地 SRT，与 --cues 和 --fps 一起使用")
+    parser.add_argument("--cues", nargs="+", help="按选镜顺序指定字幕序号，如 1-3 7")
+    parser.add_argument("--fps", help="恒定帧率，支持 30000/1001。指定时间参数时输出 JSON")
     args = parser.parse_args()
     if sum((bool(args.ids), bool(args.file), args.check)) != 1:
         parser.error("请选择一种方式：镜头编号、--file 或 --check")
+    timing = (args.srt, args.cues, args.fps)
+    if any(v is not None for v in timing) and (args.check or not all(timing)):
+        parser.error("--srt、--cues、--fps 必须同时用于选镜，不能和 --check 混用")
     try:
         entries = load_gallery(GALLERY, args.check)
         if not args.check:
             selection = read_selection(args.file) if args.file else [(s.upper(), None) for s in args.ids]
-            print(resolve(entries, selection))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            guidance = resolve(entries, selection)
+            if args.srt:
+                print(json.dumps(cue_windows(selection, *timing), ensure_ascii=False, indent=2))
+            else:
+                print(guidance)
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
         parser.error(str(exc))
 
 

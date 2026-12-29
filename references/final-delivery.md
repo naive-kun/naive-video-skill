@@ -39,7 +39,7 @@ A non-DOM/FFmpeg-only composition instead needs a measured `final-layout-verific
 
 ## Measure the actual final
 
-Use `render/` or `qa/` for intermediates and `final/` for the one intended delivery. Remux original master audio when possible. If demo audio is explicitly retained, preserve speech and create an approved full-length mixed reference first; do not compare the mix to unmixed speech and claim equality.
+Keep intermediates in `render/` or `qa/`. For a new render, use `final/` for the one intended delivery. For an existing approved master that passes the same checks, record its original path. Remux original master audio when possible. If demo audio is explicitly retained, preserve speech and create an approved full-length mixed reference first; do not compare the mix to unmixed speech and claim equality.
 
 ```bash
 python3 <skill_root>/tools/verify_final.py --project <project_dir> \

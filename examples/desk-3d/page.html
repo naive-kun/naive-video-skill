@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>桌面工坊 · 直通与复核</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #14202a; color: #f8f4ed; font: 500 16px/1.45 system-ui,sans-serif }
+main { width: min(1120px, 95vw, calc((100svh - 180px) * 16 / 9)); min-width: min(94vw,540px); margin: 24px auto }
+header, footer, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+header { justify-content: space-between }
+h1 { font-size: 19px; letter-spacing: .06em; margin: 0 }
+button { color: inherit; background: #2d3c4a; padding: 9px 16px; border-radius: 10px; border: 0; font: inherit; cursor: pointer }
+button:hover, button:focus-visible { outline: 2px solid #ffcbb3 }
+button[aria-pressed="true"] { background: #f3ede0; color: #14182b }
+output { font-variant-numeric: tabular-nums; font-size: 14px }
+input { flex: 1; min-width: 70px; accent-color: #f76843 }
+canvas { display: block; background: #eae6dd; width: 100%; aspect-ratio: 16/9; margin: 16px 0; border-radius: 12px }
+#error { color: #fff; background: #793f39; padding: 16px }
+.clean main { width: 100%; margin: 0; min-width: 0 }
+.clean canvas { margin: 0; border-radius: 0 }
+.clean header, .clean footer { display: none }
+</style>
+<script type="importmap">__IMPORTS__</script>
+</head>
+<body>
+<main>
+<header>
+<h1>桌面工坊</h1>
+<nav aria-label="对比流程">
+<button data-shot="R14">R14　直通</button>
+<button data-shot="R15">R15　复核</button>
+</nav>
+</header>
+<p id="error" role="status">请先通过 build.py 生成离线页。已生成的页面需要浏览器支持 WebGL 2 和导入映射。</p>
+<canvas id="stage" aria-label="滚轴上的纸单"></canvas>
+<footer>
+<button id="play">播放</button>
+<input id="time" type="range" min="0" max="5" step="0.001" value="0" aria-label="秒">
+<output id="clock" for="time">0.00 / 5.00</output>
+</footer>
+</main>
+<script type="module">
+const config = __CONFIG__;
+__SCENE__
+</script>
+</body>
+</html>

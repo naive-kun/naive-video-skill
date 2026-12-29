@@ -13,7 +13,7 @@
 ## 2. 先让一条示例在本机跑起来
 
 1. 运行 `python tools/student.py doctor` 检查。Python 3.12、Node.js 22 以上、npm、FFmpeg 和 ffprobe 是推荐组合。缺少基础工具时先说明要安装什么，获准后用本机已有的可靠包管理器补齐缺项。Mac 有 Homebrew 时可用 `brew install ffmpeg node python@3.12`。Windows 先用 winget 查询 Python 3.12、Node.js LTS、FFmpeg 的准确 ID 和来源，只安装缺失项。安装完刷新 PATH 并逐个回读版本。没有合适的系统安装器时给出一个必要操作。
-2. 说明首次会联网下载运行依赖，缺少本机浏览器时还需要下载浏览器，真人分割另需模型。确认后执行 `python tools/student.py prepare`。锁定的 HyperFrames、GSAP、Noto Sans SC 存放在用户本机独立的 `~/.naive-video/runtime/3.1.1`，不要求全局安装 npm 包。遇到下载慢先看日志与缓存增长，不要重复启动。不要关闭证书校验。
+2. 说明首次会联网下载运行依赖，缺少本机浏览器时还需要下载浏览器，真人分割另需模型。确认后执行 `python tools/student.py prepare`。锁定的 HyperFrames、GSAP、Noto Sans SC 存放在用户本机独立的 `~/.naive-video/runtime/3.2.0`，不要求全局安装 npm 包。遇到下载慢先看日志与缓存增长，不要重复启动。不要关闭证书校验。
 3. 选择用户可打开的**新目录**，执行 `python tools/classroom.py demo --output "<new_folder>"`。交付该目录的 `preview.mp4`。这是 10 秒原创静音动画，能检查图标碰撞、身后大字、镜头推近、列表让位、字幕和编码。演示成功只代表这台机器会渲染，不能证明真人分割成功。打开 [动效画廊](../examples/gallery/index.html) 供用户选镜，页面无需登录。只想选课堂模板可打开 [课堂选镜页](../examples/effects.html)。收到画廊清单按 [动效使用说明](gallery.md) 先解析编号，再决定能否直接套用课堂模板。
 4. 如需真人分割，用户同意下载后执行 `python tools/student.py prepare --person`。需要支持 MediaPipe 的 Python 和平台，建议 Python 3.12 64 位。通过本地独立虚拟环境处理单人近景。模型来自 [MediaPipe Image Segmenter](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter)，固定版本并校验文件。首次运行可有字体缓存等待。用一小段经授权的真实口播测试后，再说真人抠像可用。发丝、快速遮挡、多人和背光可能需要调整。不要在未获准时上传视频或调用付费服务。
 

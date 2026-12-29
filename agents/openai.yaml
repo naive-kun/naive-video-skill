@@ -1,6 +1,6 @@
 interface:
   display_name: "Naive Video · 口播课堂"
-  short_description: "在动效画廊选镜头，用自己的素材做口播试片，再修改和导出"
+  short_description: "按口播选镜头，试用人物遮挡、机械桌面和三维插镜，再验收成片"
   default_prompt: "用 $talking-head-video-pipeline 口播课堂检查本机，按我的口播做前 20 秒预览，一次只让我做一个动作。"
 policy:
   allow_implicit_invocation: true

@@ -220,11 +220,15 @@ def validate(root: Path) -> list[str]:
         root / "references" / "shotcraft-default-pack.md",
         root / "references" / "shotcraft-mapping.json",
         root / "references" / "gallery.md",
+        root / "references" / "desk-motion.md",
+        *(root / "examples" / "desk-3d" / name for name in (
+            "README.md", "build.py", "page.html", "scene.js",
+        )),
         root / "tools" / "gallery.py",
         root / "examples" / "effects.html",
         *(root / "examples" / "gallery" / name for name in (
             "index.html", "gallery.css", "gallery.js", "data.js", "render.js",
-            "motion_field.js", "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
+            "motion_desk.js", "motion_field.js", "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
             "studies-b.js", "studies-c.js", "SHOTCRAFT-LICENSE.txt", "NOTICE.md",
         )),
         root / "tools" / "design_check.py",

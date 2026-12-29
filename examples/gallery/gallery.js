@@ -16,7 +16,7 @@ const icon=(name,w=17)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" vi
 const categories={opening:'开场',typography:'文字',camera:'运镜',data:'数据',interaction:'录屏',
   'ui-entrance':'界面',transition:'转场',rhythm:'节奏',effects:'光效',outro:'收尾'};
 const synonyms={证据:'数据',强调:'光效',产品:'产品',对比:'对比'};
-const topics=['录屏','口播','转场','运镜','文字','产品','数据','界面','对比','声音','光效','纪实','节奏','开场','收尾'];
+const topics=['机械桌面','录屏','口播','转场','运镜','文字','产品','数据','界面','对比','声音','光效','纪实','节奏','开场','收尾'];
 const dataByRecipe=new Map(notes.filter(n=>n.recipe).map(n=>[n.recipe,n]));
 const recipes = new Map(catalog.cards.map(c=>[c.name,c]));
 const normalize=s=>s.toLowerCase().replace(/[\s\-_/]+/g,'');
@@ -43,7 +43,7 @@ const shotList=catalog.cards.flatMap(c=>c.previews.map(([key,name,path])=>{
 }));
 // Put contrasting movements next to each other in the overview. The two
 // source tabs keep their original order and IDs.
-const featured=['R04','V03','R05','S01','R08','R09','S04','H03','R10','R06','R07','R11'];
+const featured=['R12','R14','R15','R19','R04','V03','R05','S01','R08','R09','S04','H03','R10','R06','R07','R11'];
 const rank=o=>featured.includes(o.key)?featured.indexOf(o.key):featured.length;
 const all=[...demoList.slice().sort((a,b)=>rank(a)-rank(b)),...shotList];
 const items=new Map(all.map(o=>[o.key,o]));
@@ -339,9 +339,12 @@ function openPlayer(o){
  stopPlayer();current=o;
  const n=o.note,clip=o.kind==='shot';
  const details=clip?'<p class="adapt"><b>动作顺序</b><br>'+esc(o.recipe.directions[o.key])+'。</p>':n?'<p class="muted">'+esc(n.use)+'</p>':'';
- let copy=n?'<p class="adapt"><b>怎么借鉴</b><br>'+esc(n.adapt)+'</p><h3>原例怎么动</h3><p>'+esc(n.motion)+'</p><h3>声音怎么配</h3><p>'+esc(n.sound)+'</p><h3>什么时候换做法</h3><p>'+esc(n.limit)+'</p>':'';
+ let copy=n?'<p class="adapt"><b>怎么借鉴</b><br>'+esc(n.adapt)+'</p><h3>'+(/^R1[2-9]$/.test(o.id)?'示范怎么动':'原例怎么动')+'</h3><p>'+esc(n.motion)+'</p><h3>声音怎么配</h3><p>'+esc(n.sound)+'</p><h3>什么时候换做法</h3><p>'+esc(n.limit)+'</p>':'';
  let links=clip?link('原版视频（联网）',o.online)+link('镜头配方',catalog.source.split('gallery/api/')[0]+o.recipe.source)+link('在线画廊',catalog.gallery+'#'+o.recipe.name):
   n.links.map(l=>link(l.label,l.url)).join('')+(n.recipe?link('在线画廊',catalog.gallery+'#'+n.recipe):'');
+ if(o.id==='R14'||o.id==='R15'){
+  copy+='<h3>改成自己的三维场景</h3><p>这段是二维示意。用本机已有的 Three.js 可以生成能改字、切换和拖动的立体模型。</p><p><a href="../desk-3d/README.md" target="_blank" rel="noopener">查看 R14 / R15 三维制作说明 ↗</a></p>';
+ }
  const src=clip?(o.cached?'Shotcraft · 本地预览':o.url?'Shotcraft · 原站视频':'配方示意 · 独立绘制 · 5 秒'):o.url?'本地参考片段':'原创中文示范 · 5 秒';
  const hint=clip?'离线示意用于看动作，和原版画面有差别。联网时仅从 Shotcraft 读取所选短片。':o.url?'参考来源 · '+esc(o.source):'参考来源 · '+esc(o.source)+'。'+(cues[o.id]?' 点扬声器试听本地模拟音效。':' 本段为无声示范。');
  const swap=clip&&!o.cached?'<button id="online" class="btn">'+(o.url?'切回离线示意':'对照原版（联网）')+'</button>':'';
@@ -386,5 +389,16 @@ $('about').onclick=()=>showText('来源与使用', '<p>卡片默认静音循环�
  '<section><b>想直接套用模板？</b><p>本页提供动作参考。打开 <a href="../effects.html">课堂选镜页</a> 可选择可编辑的模板。</p></section>');
 $('summary').innerHTML='<strong>'+all.length+'</strong> 个动效参考 · 选好后复制清单，让 Codex 按你的素材重制';
 $('footer').textContent='配方示意依据 Video Shotcraft 目录独立绘制。原版仅在主动联网时播放。　/ 键搜索，放大后用 ← → 切换。';
-render();syncPlayback();
+// A shareable filter only sets the search value. It never selects a clip.
+function applySearchLink(){
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (!params.has('q')) return;
+  q.value=params.get('q').slice(0,120);
+  filter='';
+  changeTab('all');
+}
+window.addEventListener('hashchange',applySearchLink);
+if(new URLSearchParams(location.hash.slice(1)).has('q')) applySearchLink();
+else render();
+syncPlayback();
 })();

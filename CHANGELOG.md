@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0
+
+- Added R12–R19, eight offline studies for moving type behind a speaker, mechanical readouts, a conveyor, a review barrier, light changes, paper feeds and tactile keys. All earlier IDs and saved selections are preserved.
+- Added a local Three.js builder for R14 and R15. Compare two outcomes on the same set, adjust labels and seek on the production timeline.
+- Added optional SRT cue ranges and rational frame-rate mapping to the selection reader. Existing approved, full-quality masters can be verified in place.
+
 ## 3.1.1
 
 - Added eight original offline studies for presenting and live-action footage (R04–R11), including a focus window, a persistent chapter title and a record that turns to face the viewer. There are now 28 Chinese demonstrations and 150 recipe variants. The existing IDs and the eight classroom presets are unchanged.

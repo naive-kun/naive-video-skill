@@ -1,6 +1,6 @@
 ---
 name: talking-head-video-pipeline
-description: 口播剪辑、视频包装与口播课堂。支持动效画廊、选镜清单、新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、图标掉落、人物蒙版、字在人后、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
+description: 口播剪辑、视频包装与口播课堂。支持动效画廊、选镜清单、新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、人物蒙版、手势托字、字在人后、三维桌面 B-roll、字幕对齐、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
 ---
 
 # Talking Head Video Pipeline
@@ -10,6 +10,8 @@ Turn raw or rough-cut talking-head footage into an approved working cut, editabl
 ## 动效画廊 / Motion gallery
 
 For 动效库、选动效、打开画廊、选镜清单 or gallery IDs such as R01/P064, follow [the motion gallery guide](references/gallery.md). For browsing, open the installed [offline gallery](examples/gallery/index.html) directly. No render setup, uploads or provider downloads are needed. The [eight classroom presets](examples/effects.html) remain available separately. For a pasted selection or an exported list resolve the exact IDs and variants with `tools/gallery.py` and use the motion in the existing design and preview workflow. Never silently substitute a different shot.
+
+For 人物遮挡、机械桌面、三维插镜 or R12–R19, read [the gesture and tabletop guide](references/desk-motion.md). When a viewer needs to see what changes, try a person, a moving object or the same action before and after a decision. Do not turn every sentence into a popup. Keep the owner’s established caption language, real audio and delivery gates.
 
 ## 口播课堂 / First session
 

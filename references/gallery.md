@@ -9,6 +9,14 @@
 - 中文示范含 R、S、H、V 四组。P001 至 P150 是 124 张配方展开的版本。离线示意为独立绘制的动作参考，时长统一为 5 秒。「对照原版（联网）」会从 Shotcraft 站点读取所选短片，点「切回离线示意」恢复。来源和修改见 [NOTICE](../examples/gallery/NOTICE.md)。
 - [课堂选镜页](../examples/effects.html) 提供八个参数化模板。画廊编号和课堂事件类型有各自的用途。不要把 P 编号直接写作课堂事件类型。
 
+## 人物与机械桌面 · R12–R19
+
+在画廊搜索「机械桌面」，或[直接打开这一组](../examples/gallery/index.html#q=机械桌面)。先选 R14 和 R15 并排重播，比较同一张单据在两种条件下的位置。需要跟口播对齐时，按清单顺序把每个镜头对应的字幕序号传给工具。一个区间包含首尾两句。参见[分镜与时间说明](desk-motion.md)。
+
+```bash
+python3 tools/gallery.py R14 R15 --srt speech.srt --cues 2-3 7 --fps 60
+```
+
 ## 收到用户选择后
 
 请从安装根目录运行对应的一条命令。支持任意工作目录下的绝对脚本路径。下面用两条镜头示范。
@@ -26,7 +34,7 @@ python3 tools/gallery.py --check
 
 ## 可复用的绘制接口
 
-调用方可把 [render.js](../examples/gallery/render.js) 和所选编号对应的绘制模块放进项目工作副本，按需要替换示意文案、数据与图形。保持安装目录不变。R01–R03 和 S 对应 motion_shots.js，R04–R11 对应 motion_field.js，H 对应 motion_launch.js，V 对应 motion_vibe.js。P001–050、P051–100、P101–150 分别对应 studies-a.js、studies-b.js、studies-c.js。
+调用方可把 [render.js](../examples/gallery/render.js) 和所选编号对应的绘制模块放进项目工作副本，按需要替换示意文案、数据与图形。保持安装目录不变。R01–R03 和 S 对应 motion_shots.js，R04–R11 对应 motion_field.js，R12–R19 对应 motion_desk.js，H 对应 motion_launch.js，V 对应 motion_vibe.js。P001–050、P051–100、P101–150 分别对应 studies-a.js、studies-b.js、studies-c.js。
 
 例如在项目页面中先加载 studies-b.js 和 render.js，准备一块 16∶9 画布。在已有可定位的时间轴上使用以下方式显示 P064 的中间帧。
 

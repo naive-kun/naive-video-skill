@@ -1,14 +1,26 @@
-# Naive Video Skill 3.1 · 口播课堂与动效画廊
+# Naive Video Skill 3.2 · 人物遮挡与三维桌面
 
 把一段口播交给 Codex，先看 20 秒，再决定怎么改。新电脑上先做一次 10 秒自测，全程不需要学员自己敲命令。
 
 [下载 10 秒示范](examples/classroom-demo.mp4) · [动效画廊](examples/gallery/index.html) · [8 个课堂模板](examples/effects.html) · [课堂操作手册](references/classroom.md) · [更新记录](CHANGELOG.md)
 
+## 先试试同一张单据的两种走法
+
+在画廊搜「机械桌面」，先选 R14 和 R15 并排重播。第一遍单据直通仓库，第二遍闸杆落下。观众能看出多了哪一步。R12 和 R17 适合把字放到人物身后，让手势带出重音。R13、R16、R18、R19 分别演示翻牌、换档、进纸和按键。
+
+[八段分镜用法](references/desk-motion.md) · [可改字的三维场景](examples/desk-3d/README.md)。离线画廊使用独立绘制的五秒动画，三维工作页使用本机已有的 Three.js，按需生成。
+
+```text
+用 $talking-head-video-pipeline 打开动效画廊，搜机械桌面。
+把 R14 和 R15 放到我讲同一流程前后变化的两句话上，
+保留原声，让我先看这两处。文件已达标又经我确认时，直接给我原文件。
+```
+
 ## 先挑动作
 
-[下载 v3.1.1 整包](https://github.com/naive-kun/naive-video-skill/releases/download/v3.1.1/naive-video-skill-v3.1.1.zip)，解压后双击 `examples/gallery/index.html`。已经安装的用户可以直接说「打开动效画廊」。画廊能离线运行，无需先安装视频渲染环境。请保留整个解压目录，GitHub 网页里的 HTML 链接显示源码。
+[下载主分支整包](https://github.com/naive-kun/naive-video-skill/archive/refs/heads/main.zip)，解压后双击 `examples/gallery/index.html`。已经安装的用户可以直接说「打开动效画廊」。画廊能离线运行，无需先安装视频渲染环境。请保留整个解压目录，GitHub 网页里的 HTML 链接显示源码。
 
-1. 在 **28 段中文示范** 和 **150 个配方示意** 中搜索「口播」「转场」「对比」「影视飓风」或编号。点画面放大、慢放、拖动进度。配方来自 [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft) 的 124 张卡，离线示意独立绘制。想看原站短片，点「对照原版（联网）」。
+1. 在 **36 段中文示范** 和 **150 个配方示意** 中搜索「口播」「转场」「对比」「影视飓风」或编号。点画面放大、慢放、拖动进度。配方来自 [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft) 的 124 张卡，离线示意独立绘制。想看原站短片，点「对照原版（联网）」。
 2. 点「选用」，进「已选」并排比较，点「一起重播」。按选择顺序复制清单发给 Codex，也可导出 TXT 稍后拖进对话。
 3. 例如「用 R02 让人物退到角落，再用 P064 跟着我的口播逐条出清单，先给我看试片」。Skill 按编号读动作，用你的画面、文字和时码重做。想直接套用可编辑模板，点右上角「课堂模板」。
 
@@ -20,7 +32,7 @@
 
 ```text
 我是新手，请帮我安装口播课堂。
-从 https://github.com/naive-kun/naive-video-skill 获取 v3.1.1，
+从 https://github.com/naive-kun/naive-video-skill 获取主分支最新版，核对 VERSION 为 3.2.0 或更新版本，
 先读 README 和 references/classroom.md，按 tools/student.py 的复制安装方式操作。
 先检查是否已安装，保留旧版。按我的操作系统检查环境，缺什么先说明并征得同意。
 帮我完成依赖准备并实际生成 10 秒示范 MP4，打开动效画廊。
@@ -72,7 +84,7 @@ python3 tools/classroom.py demo --output "./课堂自测"
 python3 tools/student.py prepare --person
 ```
 
-推荐 Python 3.12，Node.js 22+ 和 npm、FFmpeg、ffprobe。课堂运行时放在 `~/.naive-video/runtime/3.1.1`，不要把个人素材放入技能目录。自测输出需选一个不存在的新目录。安装完成、示范能播、真人效果通过、用户验收、正式发布分别确认。系统工具与 Codex 本身可能涉及各自费用和联网要求；这个模板无需购买额外动效账号。
+推荐 Python 3.12，Node.js 22+ 和 npm、FFmpeg、ffprobe。课堂运行时放在 `~/.naive-video/runtime/3.2.0`，不要把个人素材放入技能目录。自测输出需选一个不存在的新目录。安装完成、示范能播、真人效果通过、用户验收、正式发布分别确认。系统工具与 Codex 本身可能涉及各自费用和联网要求；这个模板无需购买额外动效账号。
 
 ---
 

@@ -12,6 +12,10 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 4. Determine final target resolution from the request or source; do not infer true 4K from a 1080p proxy.
 5. Read `references/final-delivery.md`, record `export_target`, and validate the actual final build at its requested viewport and ancestor bounds before rendering.
 
+## Reuse an approved master
+
+If the approved local file already meets the target and the user does not need a separate output, verify that exact path in place. Confirm its source, timing, captions, layers, original or approved audio and current approval. Bind the actual build and layout and run the same final verification before recording `final_video`. Do not copy, rename, re-encode or replace a file just to change its delivery status. A proxy, stale build, review watermark or changed edit requires a new render.
+
 ## Stable Strategy
 
 Preserve the already approved and verified render route. Do not switch caption technology or composition pipelines merely because the target is 4K or the source codec is HEVC/Main10. Fix a known layout fault in the current route first.
@@ -51,3 +55,9 @@ Run `tools/verify_final.py` with the actual final-layout report and current capt
 ## Completion
 
 Return one current final file path, duration, resolution, and audio confirmation. Put new intermediate renders outside the delivery folder. Keep rejected files recoverable but clearly superseded; do not make the user choose among them. State honestly which checks were performed.
+
+## Optional publishing handoff
+
+When publishing materials are requested, keep one link to the approved file. Pair the title with a description grounded in the actual recording, a concrete audience question and optional chapters from the final timeline. Keep the source, scope of any claim and required disclosures with the draft. Never infer publication from a completed export.
+
+For a creator-designated cover workflow, follow the authorized destination and confirmed image references. Send only the necessary, permitted brief. Check for an existing request before retrying. Distinguish a submitted request, a generated result and a file actually retrieved. When a second aspect ratio is requested, preserve the selected subject and title where possible, then check both files, lettering, aspect ratios, crop safety and privacy. Keep personal destinations, portraits and project examples outside a shared skill.

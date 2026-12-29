@@ -13,6 +13,10 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 - available screenshots, logos, and demo videos
 - explicit style reference or private profile when present
 
+## 镜头选择
+
+先对照本次原声、动作和可用证据。人物抬手可试反向蒙版，流程改变可试同一物件先通过、再停住。需要这些效果或收到 R12–R19 时查[人物与机械桌面](../desk-motion.md)。用当前剪辑的字幕算时间，不把五秒示范时长套进成片。画面已经说明白时保留真人和留白。
+
 ## Workflow
 
 1. Read `references/style-onboarding.md`, `references/asset-onboarding.md`, `references/content-logic-workflow.md`, `references/layout-safety.md`, `references/visual-quality-rules.md`, and `references/gsap-runtime.md`.
