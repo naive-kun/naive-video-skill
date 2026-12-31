@@ -6,6 +6,8 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 
 ## Workflow
 
+For [screen motion](../screen-motion.md), update the source event in the current plan and compile a fresh version. Compare the click and response frames against the approved clock. Never patch generated JS or silently move the next spoken cue.
+
 1. Normalize each requested change as `time or range + object + current problem + target state`. Ask only for fields that cannot be inferred safely.
 2. Restate the visible problem in one sentence.
 3. Identify the responsible layer: caption, content logic, style, motion, asset timing, PiP/mask, preview playback, render, or final composition.

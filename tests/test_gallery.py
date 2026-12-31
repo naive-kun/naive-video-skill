@@ -22,7 +22,7 @@ class GalleryTests(unittest.TestCase):
     def test_package(self):
         result = self.run_cli("--check")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for count in ("36 条", "124 张", "150 个"):
+        for count in ("39 条", "124 张", "150 个"):
             self.assertIn(count, result.stdout)
         result = self.run_cli("v03", "P001", "R01", "R10", "P150")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -30,6 +30,19 @@ class GalleryTests(unittest.TestCase):
         self.assertIn("[R01]", result.stdout)
         self.assertIn("motion_field.js", result.stdout)
         self.assertIn("[P150]", result.stdout)
+
+    def test_screen_studies_work_in_mixed_selections(self):
+        result = self.run_cli("R22", "P064", "r20", "R21", "R19")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        sequence = ("R22", "P064", "R20", "R21", "R19")
+        indexes = [result.stdout.index("[" + code + "]") for code in sequence]
+        self.assertEqual(indexes, sorted(indexes))
+        self.assertEqual(result.stdout.count("motion_screen.js"), 3)
+        self.assertEqual(result.stdout.count("references/screen-motion.md"), 3)
+        self.assertEqual(result.stdout.count("screen-motion/recording.json"), 1)
+        self.assertEqual(result.stdout.count("screen-motion/MOTION_PLAN.json"), 2)
+        self.assertIn("motion_desk.js", result.stdout)
+        self.assertNotEqual(self.run_cli("R23").returncode, 0)
 
     def test_desk_studies_have_an_offline_route(self):
         result = self.run_cli(*(f"R{n}" for n in range(12, 20)))

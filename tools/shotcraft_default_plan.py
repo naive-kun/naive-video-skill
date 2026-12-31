@@ -103,7 +103,7 @@ def apply_defaults(
     for node in nodes:
         if remaining <= 0:
             break
-        if not isinstance(node, dict) or node.get("reference") is not None:
+        if not isinstance(node, dict) or node.get("reference") is not None or "screen_motion" in node:
             continue
         if node.get("covers_protected_regions") is not False or node.get("evidence_interval") is True:
             continue

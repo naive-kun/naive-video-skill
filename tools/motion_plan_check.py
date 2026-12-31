@@ -310,6 +310,16 @@ def validate(plan: dict[str, Any]) -> tuple[list[str], list[str]]:
                                 )
                                 break
 
+    if any(isinstance(node, dict) and "screen_motion" in node for node in nodes):
+        if __package__:
+            from .screen_motion import compile_plan
+        else:
+            from screen_motion import compile_plan
+        try:
+            compile_plan(plan)
+        except ValueError as exc:
+            errors.append(str(exc))
+
     if density == "energetic" and duration:
         minimum = energetic_minimum(duration)
         if len(nodes) < minimum:

@@ -1,11 +1,15 @@
 ---
 name: talking-head-video-pipeline
-description: 口播剪辑、视频包装与口播课堂。支持动效画廊、选镜清单、新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、人物蒙版、手势托字、字在人后、三维桌面 B-roll、字幕对齐、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
+description: 口播剪辑、视频包装与口播课堂。支持动效画廊、鼠标动效、智能运镜、相对时间轴、录屏演示、选镜清单、新电脑安装检查、10 秒动画自测、前 20 秒试片、字幕、截图、人物蒙版、手势托字、字在人后、三维桌面 B-roll、字幕对齐、镜头推拉、整版预览和成片验收。Use for stateful talking-head editing, classroom onboarding, local motion graphics, revision or export.
 ---
 
 # Talking Head Video Pipeline
 
 Turn raw or rough-cut talking-head footage into an approved working cut, editable captions, a motion-packaged preview, and a verified final export. Treat this file as the router and shared contract. Read only the routed internal workflow and references needed for the current stage.
+
+## 屏幕操作 / Screen motion
+
+遇到 R20–R22、屏幕操作、软件操作、录屏教程、光标、点击、菜单、输入演示或按改字联动的镜头，先用[鼠标动效、智能运镜和相对时间轴](references/screen-motion.md)。无需用户提供坐标或填写计划。先辨别实录和可编辑示意。实录按原帧取景，已有指针不能重画。示意按语义编排动作，锁定口播边界。复用已有 MOTION_PLAN 节点和一个 GSAP 主时间轴。只有真实落点可核并能保留反馈时才推近。已过审镜头和只要求保留原景的任务不改。
 
 ## 动效画廊 / Motion gallery
 
@@ -61,6 +65,7 @@ Read [references/quality-gates.md](references/quality-gates.md) before preview o
 | `帮我设计`, `换颜色风格`, `规划弹窗`, `design` | `references/workflows/design.md` | DESIGN and complete edit plan |
 | `参考这张截图设计`, `按这张图的视觉语言`, `style reference` | `references/workflows/design.md` reference branch | Project-local STYLE_REFERENCE |
 | `按语义匹配动效`, `GSAP 动效丰富一点`, `semantic motion` | `references/workflows/design.md`, then preview | Validated MOTION_PLAN and preview |
+| `录屏讲解`, `鼠标动效`, `智能运镜`, `相对时间轴` | [Screen motion](references/screen-motion.md) within design → preview | Compiled, time-bounded screen layer |
 | `参考 ShotCraft`, `推荐电影感镜头`, `cinematic shot reference` | `references/workflows/design.md` ShotCraft branch | Optional mapped shot references in MOTION_PLAN |
 | `做预览`, `加动效`, `build preview` | `references/workflows/preview.md` | Official preview URL |
 | `出成片`, `导出 4K`, `export final` | `references/workflows/export.md` | Verified final video |

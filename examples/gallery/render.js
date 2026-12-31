@@ -6,10 +6,11 @@
     if (!Number.isFinite(progress)) throw new TypeError('Expected a finite progress value');
     const n = Number(id.slice(1));
     const series = id[0];
-    const limits = {P:150, S:8, R:19, H:4, V:5};
+    const limits = {P:150, S:8, R:22, H:4, V:5};
     if (!/^(?:P\d{3}|[SRHV]\d{2})$/.test(id) || n < 1 || n > limits[series])
       throw new RangeError('Unknown gallery ID: ' + id);
-    const painter = series === 'R' && n >= 12 ? window.paintDesk
+    const painter = series === 'R' && n >= 20 ? window.paintScreen
+       : series === 'R' && n >= 12 ? window.paintDesk
        : series === 'R' && n >= 4 ? window.paintFieldNotes
        : series === 'P' ? (n <= 50 ? window.paintA : n <= 100 ? window.paintB : window.paintC)
        : series === 'V' ? window.paintVibe : series === 'H' ? window.paintLaunch : window.paintShots;

@@ -15,6 +15,8 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 
 ## 镜头选择
 
+遇到录屏、点击或需要改字联动的演示，先核对来源、点击与反馈出现的原帧。按[屏幕操作](../screen-motion.md)在本条计划的对应节点写 `screen_motion`，将录屏计入证据区间。仅有一张截图时不要虚构操作。原声时钟和证据保护优先。
+
 先对照本次原声、动作和可用证据。人物抬手可试反向蒙版，流程改变可试同一物件先通过、再停住。需要这些效果或收到 R12–R19 时查[人物与机械桌面](../desk-motion.md)。用当前剪辑的字幕算时间，不把五秒示范时长套进成片。画面已经说明白时保留真人和留白。
 
 ## Workflow

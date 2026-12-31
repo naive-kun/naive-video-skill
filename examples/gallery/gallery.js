@@ -16,7 +16,7 @@ const icon=(name,w=17)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" vi
 const categories={opening:'开场',typography:'文字',camera:'运镜',data:'数据',interaction:'录屏',
   'ui-entrance':'界面',transition:'转场',rhythm:'节奏',effects:'光效',outro:'收尾'};
 const synonyms={证据:'数据',强调:'光效',产品:'产品',对比:'对比'};
-const topics=['机械桌面','录屏','口播','转场','运镜','文字','产品','数据','界面','对比','声音','光效','纪实','节奏','开场','收尾'];
+const topics=['屏幕操作','机械桌面','录屏','口播','转场','运镜','文字','产品','数据','界面','对比','声音','光效','纪实','节奏','开场','收尾'];
 const dataByRecipe=new Map(notes.filter(n=>n.recipe).map(n=>[n.recipe,n]));
 const recipes = new Map(catalog.cards.map(c=>[c.name,c]));
 const normalize=s=>s.toLowerCase().replace(/[\s\-_/]+/g,'');
@@ -43,7 +43,7 @@ const shotList=catalog.cards.flatMap(c=>c.previews.map(([key,name,path])=>{
 }));
 // Put contrasting movements next to each other in the overview. The two
 // source tabs keep their original order and IDs.
-const featured=['R12','R14','R15','R19','R04','V03','R05','S01','R08','R09','S04','H03','R10','R06','R07','R11'];
+const featured=['R20','R21','R22','R12','R14','R15','R19','R04','V03','R05','S01','R08','R09','S04','H03','R10','R06','R07','R11'];
 const rank=o=>featured.includes(o.key)?featured.indexOf(o.key):featured.length;
 const all=[...demoList.slice().sort((a,b)=>rank(a)-rank(b)),...shotList];
 const items=new Map(all.map(o=>[o.key,o]));
@@ -339,9 +339,13 @@ function openPlayer(o){
  stopPlayer();current=o;
  const n=o.note,clip=o.kind==='shot';
  const details=clip?'<p class="adapt"><b>动作顺序</b><br>'+esc(o.recipe.directions[o.key])+'。</p>':n?'<p class="muted">'+esc(n.use)+'</p>':'';
- let copy=n?'<p class="adapt"><b>怎么借鉴</b><br>'+esc(n.adapt)+'</p><h3>'+(/^R1[2-9]$/.test(o.id)?'示范怎么动':'原例怎么动')+'</h3><p>'+esc(n.motion)+'</p><h3>声音怎么配</h3><p>'+esc(n.sound)+'</p><h3>什么时候换做法</h3><p>'+esc(n.limit)+'</p>':'';
+ let copy=n?'<p class="adapt"><b>怎么借鉴</b><br>'+esc(n.adapt)+'</p><h3>'+(/^R(?:1[2-9]|2[0-2])$/.test(o.id)?'示范怎么动':'原例怎么动')+'</h3><p>'+esc(n.motion)+'</p><h3>声音怎么配</h3><p>'+esc(n.sound)+'</p><h3>什么时候换做法</h3><p>'+esc(n.limit)+'</p>':'';
  let links=clip?link('原版视频（联网）',o.online)+link('镜头配方',catalog.source.split('gallery/api/')[0]+o.recipe.source)+link('在线画廊',catalog.gallery+'#'+o.recipe.name):
   n.links.map(l=>link(l.label,l.url)).join('')+(n.recipe?link('在线画廊',catalog.gallery+'#'+n.recipe):'');
+ if(/^R2[0-2]$/.test(o.id)){
+  const sample=o.id==='R21'?'recording.json':'MOTION_PLAN.json';
+  copy+='<h3>用到自己的操作演示</h3><p>选用后把清单交给 Codex，按素材和口播重新定时。</p><p><a target="_blank" rel="noopener" href="../../references/screen-motion.md">屏幕操作指南 ↗</a>　<a target="_blank" rel="noopener" href="../screen-motion/'+sample+'">查看示例参数 ↗</a></p>';
+ }
  if(o.id==='R14'||o.id==='R15'){
   copy+='<h3>改成自己的三维场景</h3><p>这段是二维示意。用本机已有的 Three.js 可以生成能改字、切换和拖动的立体模型。</p><p><a href="../desk-3d/README.md" target="_blank" rel="noopener">查看 R14 / R15 三维制作说明 ↗</a></p>';
  }
@@ -384,7 +388,7 @@ document.addEventListener('keydown',event=>{
 });
 $('about').onclick=()=>showText('来源与使用', '<p>卡片默认静音循环，点画面放大，可慢放或拖动。点「选用」后到右上角看已选，复制清单发给剪辑对话。</p>'+
  '<p class="muted">选择只保存在当前浏览器、当前页面，浏览器设置可能限制保存。换设备前请导出清单。选择不会自动发送或改动任何视频。</p>'+
- '<section><b>中文示范</b><p>按笔记重新绘制，音效本地合成，示意文字和数据仅供预览。参考来源包括 '+link('Vibe Motion','https://github.com/vibe-motion/skills')+'、'+link('HeyGen HyperFrames','https://github.com/heygen-com/hyperframes-launches')+'、Shotcraft 和口播镜头练习。</p></section>'+
+ '<section><b>中文示范</b><p>按笔记重新绘制，音效本地合成，示意文字和数据仅供预览。参考来源包括 '+link('Vibe Motion','https://github.com/vibe-motion/skills')+'、'+link('HeyGen HyperFrames','https://github.com/heygen-com/hyperframes-launches')+'、'+link('守拙视频工程','https://github.com/Shouzhuo03/Shouzhuo-Video-Projects')+'、Shotcraft 和口播镜头练习。</p></section>'+
  '<section><b>配方示意</b><p>'+link('Video Shotcraft',catalog.gallery)+' 的 '+catalog.cards.length+' 张配方，展开为 '+shotList.length+' 个可选版本。示意动画为独立绘制，点击「对照原版」才加载对应原站短片。'+link('原目录',catalog.source)+' · '+link('许可证','./SHOTCRAFT-LICENSE.txt')+' · '+link('来源与改动','./NOTICE.md')+'</p><p>这里只作选镜参考，正式剪片时采用自己的素材与声音，另核具体素材许可。</p></section>'+
  '<section><b>想直接套用模板？</b><p>本页提供动作参考。打开 <a href="../effects.html">课堂选镜页</a> 可选择可编辑的模板。</p></section>');
 $('summary').innerHTML='<strong>'+all.length+'</strong> 个动效参考 · 选好后复制清单，让 Codex 按你的素材重制';

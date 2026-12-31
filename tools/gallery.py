@@ -50,13 +50,19 @@ def load_gallery(folder: Path, check=False):
         module = modules[code[0]]
         if code.startswith("R"):
             number = int(code[1:])
-            if 12 <= number <= 19:
+            if 20 <= number <= 22:
+                module = "motion_screen"
+            elif 12 <= number <= 19:
                 module = "motion_desk"
             elif 4 <= number <= 11:
                 module = "motion_field"
             elif not 1 <= number <= 3:
                 raise ValueError(f"无绘制模块的示范编号 {code}")
         guide = ""
+        if module == "motion_screen":
+            example = "recording.json" if code == "R21" else "MOTION_PLAN.json"
+            guide = (f'\n  动作  {note["motion"]}\n  制作  references/screen-motion.md'
+                     f' · examples/screen-motion/{example} · tools/screen_build.py')
         if module == "motion_desk":
             guide = f'\n  动作  {note["motion"]}\n  制作  references/desk-motion.md'
             if code in ("R14", "R15"):
@@ -93,7 +99,9 @@ def load_gallery(folder: Path, check=False):
                 file = folder / "media" / f"{key}.{ext}"
                 if not file.is_file() or not file.stat().st_size:
                     raise ValueError(f"本地预览文件缺失或为空 {file.name}")
-        for asset in ("index.html", "gallery.css", "gallery.js", "motion_shots.js", "motion_field.js", "motion_desk.js",
+        for asset in ("motion_screen.js", "../../templates/screen-motion.js", "../../templates/screen-track.js",
+                      "../../references/screen-motion.md", "../screen-motion/MOTION_PLAN.json",
+                      "../screen-motion/recording.json", "index.html", "gallery.css", "gallery.js", "motion_shots.js", "motion_field.js", "motion_desk.js",
                       "motion_launch.js", "motion_vibe.js", "render.js", "studies-a.js",
                       "studies-b.js", "studies-c.js", "NOTICE.md", "SHOTCRAFT-LICENSE.txt"):
             file = folder / asset

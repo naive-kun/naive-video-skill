@@ -7,10 +7,11 @@ const vm = require('node:vm');
 
 const gallery = path.resolve(__dirname, '../examples/gallery');
 const source = file => fs.readFileSync(path.join(gallery, file), 'utf8');
-const scripts = [...source('index.html').matchAll(/<script src="([\w.-]+)"/g)].map(m => m[1]);
+const scripts = [...source('index.html').matchAll(/<script src="([\w.\/-]+)"/g)].map(m => m[1]);
 
 test('all gallery IDs draw with finite coordinates and valid gradient stops', () => {
-  const context = vm.createContext({window: {}, Path2D: class {}});
+  const context = vm.createContext({Path2D: class {}});
+  context.window = context;
   for (const file of scripts) {
     const program = new vm.Script(source(file), {filename: file});
     if (file !== 'gallery.js') program.runInContext(context);
@@ -24,7 +25,7 @@ test('all gallery IDs draw with finite coordinates and valid gradient stops', ()
       ids.push('P' + String(++index).padStart(3, '0'));
     }
   }
-  assert.equal(ids.length, 186);
+  assert.equal(ids.length, 189);
   assert.deepEqual(Array.from(data.local), []);
   for (const id of ids) {
     let depth = 0, paints = 0;

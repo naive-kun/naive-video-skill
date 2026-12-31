@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "timeline_duration": 4,
+  "motion_density": "balanced",
+  "protected_regions": ["face", "captions", "product-ui"],
+  "evidence_intervals": [{"start": 0, "end": 4, "kind": "recording"}],
+  "nodes": [{
+    "node_id": "show-menu",
+    "recipe_id": "timeline-lock",
+    "semantic_tag": "process",
+    "start": 0,
+    "end": 4,
+    "semantic_evidence": {"start": 0, "end": 4, "text": "先点右上角，然后看展开的菜单。", "intent": "process"},
+    "region": "screen-layer",
+    "visual_role": "recorded-action",
+    "target": "已录下的按钮和菜单",
+    "covers_protected_regions": false,
+    "reference": null,
+    "fallback": "保留原景",
+    "screen_motion": {
+      "width": 1920, "height": 1080, "fps": 30, "mode": "recording",
+      "events": [
+        {"id":"move","kind":"move","at":15,"dur":24,"from":[950,500],"to":[1550,280],"arc":0},
+        {"id":"tap","kind":"click","at":40,"point":[1550,280],"target":[1510,240,80,80],"result":[1190,330,450,390],"approach":"move","feedback":"menu","zoom":1.8},
+        {"id":"menu","kind":"feedback","at":51,"dur":54}
+      ]
+    }
+  }]
+}

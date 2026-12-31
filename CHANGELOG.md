@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.3.0
+
+- Added R20–R22 to the offline gallery with a shared screen-action filter, 5-second previews and ordered selection export. All earlier IDs remain valid. The gallery now includes 39 original studies plus 150 recipe variants.
+
+- Added seekable cursor motion, target-aware camera framing and relative event timing to optional `screen_motion` nodes in the existing motion plan. Recording mode leaves the source pointer and timing intact.
+- Added a local GSAP binding, build and verification commands, a two-pass editing example, tests for invalid links and time overflow, and a guard against automatic decorative references on directed screen shots.
+- Existing projects keep their state and prior composition. No new runtime dependencies.
+
 ## 3.2.0
 
 - Added R12–R19, eight offline studies for moving type behind a speaker, mechanical readouts, a conveyor, a review barrier, light changes, paper feeds and tactile keys. All earlier IDs and saved selections are preserved.

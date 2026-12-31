@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "timeline_duration": 12,
+  "motion_density": "balanced",
+  "protected_regions": [
+    "captions",
+    "face",
+    "product-ui"
+  ],
+  "evidence_intervals": [],
+  "nodes": [
+    {
+      "node_id": "short",
+      "recipe_id": "timeline-lock",
+      "semantic_tag": "process",
+      "start": 0,
+      "end": 6,
+      "semantic_evidence": {
+        "start": 0,
+        "end": 6,
+        "text": "输入文件名，然后点加号查看导出选项。",
+        "intent": "process"
+      },
+      "target": "展开文件操作菜单",
+      "region": "demo-window",
+      "visual_role": "menu-demonstration",
+      "covers_protected_regions": false,
+      "plugin": null,
+      "reference": null,
+      "fallback": "固定全景，保留菜单",
+      "screen_motion": {
+        "width": 1080,
+        "height": 648,
+        "fps": 30,
+        "mode": "illustration",
+        "events": [
+          {
+            "id": "title",
+            "kind": "type",
+            "at": 13,
+            "text": "团队例会纪要",
+            "step": 5
+          },
+          {
+            "id": "approach",
+            "kind": "move",
+            "ref": "title",
+            "edge": "end",
+            "offset": -4,
+            "dur": 34,
+            "from": [
+              355,
+              420
+            ],
+            "to": [
+              891,
+              275
+            ],
+            "arc": -69
+          },
+          {
+            "id": "press",
+            "kind": "click",
+            "ref": "approach",
+            "edge": "end",
+            "offset": 4,
+            "point": [
+              891,
+              275
+            ],
+            "target": [
+              846,
+              233,
+              92,
+              84
+            ],
+            "result": [
+              551,
+              329,
+              391,
+              248
+            ],
+            "approach": "approach",
+            "feedback": "menu",
+            "zoom": 1.55
+          },
+          {
+            "id": "menu",
+            "kind": "feedback",
+            "ref": "press",
+            "offset": 2,
+            "dur": 51
+          },
+          {
+            "id": "away",
+            "kind": "move",
+            "ref": "press",
+            "offset": 5,
+            "dur": 13,
+            "from": [
+              891,
+              275
+            ],
+            "to": [
+              981,
+              346
+            ],
+            "arc": -14
+          },
+          {
+            "id": "read",
+            "kind": "mark",
+            "ref": "menu",
+            "offset": 0
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "long",
+      "recipe_id": "timeline-lock",
+      "semantic_tag": "process",
+      "start": 6,
+      "end": 12,
+      "semantic_evidence": {
+        "start": 6,
+        "end": 12,
+        "text": "输入文件名，然后点加号查看导出选项。",
+        "intent": "process"
+      },
+      "target": "展开文件操作菜单",
+      "region": "demo-window",
+      "visual_role": "menu-demonstration",
+      "covers_protected_regions": false,
+      "plugin": null,
+      "reference": null,
+      "fallback": "固定全景，保留菜单",
+      "screen_motion": {
+        "width": 1080,
+        "height": 648,
+        "fps": 30,
+        "mode": "illustration",
+        "events": [
+          {
+            "id": "title",
+            "kind": "type",
+            "at": 13,
+            "text": "团队例会纪要与下周的计划",
+            "step": 5
+          },
+          {
+            "id": "approach",
+            "kind": "move",
+            "ref": "title",
+            "edge": "end",
+            "offset": -4,
+            "dur": 34,
+            "from": [
+              355,
+              420
+            ],
+            "to": [
+              891,
+              275
+            ],
+            "arc": -69
+          },
+          {
+            "id": "press",
+            "kind": "click",
+            "ref": "approach",
+            "edge": "end",
+            "offset": 4,
+            "point": [
+              891,
+              275
+            ],
+            "target": [
+              846,
+              233,
+              92,
+              84
+            ],
+            "result": [
+              551,
+              329,
+              391,
+              248
+            ],
+            "approach": "approach",
+            "feedback": "menu",
+            "zoom": 1.55
+          },
+          {
+            "id": "menu",
+            "kind": "feedback",
+            "ref": "press",
+            "offset": 2,
+            "dur": 51
+          },
+          {
+            "id": "away",
+            "kind": "move",
+            "ref": "press",
+            "offset": 5,
+            "dur": 13,
+            "from": [
+              891,
+              275
+            ],
+            "to": [
+              981,
+              346
+            ],
+            "arc": -14
+          },
+          {
+            "id": "read",
+            "kind": "mark",
+            "ref": "menu",
+            "offset": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@ Resolve `<skill_root>` by locating the installed `talking-head-video-pipeline/SK
 
 ## Preconditions
 
+If the composition uses [screen motion](../screen-motion.md), verify the referenced JS against its plan before export. Recheck framing on the full-resolution layer with the source aspect ratio preserved. Stale motion data requires a fresh preview. Do not replace approved footage, audio or captions.
+
 1. Read state and G4 approval.
 2. If approval is pending, stop and request preview confirmation unless state records `skipped_by_user`.
 3. Re-run G0 and confirm the original `main_video` still exists. Resolve the timeline base as `working_video` when present, otherwise `main_video`.

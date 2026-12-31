@@ -27,6 +27,8 @@ Require G0, G1 when captions are used, and G2. If G2 is incomplete, return to th
 
 ## Workflow
 
+When a node includes `screen_motion`, use the [screen layer](../screen-motion.md) for its implementation. Compile the plan into the current preview folder and bind to the existing GSAP timeline. Check approach, click, first response and the fully readable frame in both forward and reverse seeks. A recording uses a clipped inner plane and its original clock. Never animate the entire talking-head composition to follow a button.
+
 1. Verify every requested asset exists and every insert has a start and end or duration.
 2. Mark face, screenshot, UI, and caption protected regions.
 3. If browser playback of the source is unreliable, create an H.264 preview proxy. Record that it is preview-only.

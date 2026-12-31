@@ -221,6 +221,14 @@ def validate(root: Path) -> list[str]:
         root / "references" / "shotcraft-mapping.json",
         root / "references" / "gallery.md",
         root / "references" / "desk-motion.md",
+        root / "references" / "screen-motion.md",
+        root / "tools" / "screen_motion.py",
+        root / "tools" / "screen_build.py",
+        root / "templates" / "screen-motion.js",
+        root / "templates" / "screen-track.js",
+        *(root / "examples" / "screen-motion" / name for name in (
+            "MOTION_PLAN.json", "recording.json", "page.html", "scene.js",
+        )),
         *(root / "examples" / "desk-3d" / name for name in (
             "README.md", "build.py", "page.html", "scene.js",
         )),
@@ -228,7 +236,7 @@ def validate(root: Path) -> list[str]:
         root / "examples" / "effects.html",
         *(root / "examples" / "gallery" / name for name in (
             "index.html", "gallery.css", "gallery.js", "data.js", "render.js",
-            "motion_desk.js", "motion_field.js", "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
+            "motion_screen.js", "motion_desk.js", "motion_field.js", "motion_shots.js", "motion_launch.js", "motion_vibe.js", "studies-a.js",
             "studies-b.js", "studies-c.js", "SHOTCRAFT-LICENSE.txt", "NOTICE.md",
         )),
         root / "tools" / "design_check.py",

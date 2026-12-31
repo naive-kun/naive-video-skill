@@ -7,7 +7,7 @@ TMP_DIR="$(mktemp -d)"
 python3 -m py_compile "$ROOT_DIR"/tools/*.py
 python3 -m unittest discover -s "$ROOT_DIR/tests" -p 'test_*.py'
 if command -v node >/dev/null 2>&1; then
-  node --test "$ROOT_DIR/tests/export_layout_check.test.js" "$ROOT_DIR/tests/gallery.test.js"
+  node --test "$ROOT_DIR/tests/export_layout_check.test.js" "$ROOT_DIR/tests/gallery.test.js" "$ROOT_DIR/tests/screen-motion.test.js" "$ROOT_DIR/tests/screen-track.test.js"
 else
   echo 'SKIP: DOM helper unit tests require Node.js' >&2
 fi

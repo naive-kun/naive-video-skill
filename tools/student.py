@@ -18,7 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "talking-head-video-pipeline"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 DATA = Path.home() / ".naive-video"
+# Screen direction adds no runtime dependencies. Keep existing classroom
+# installs usable across this minor update. Recheck pinned packages below.
 RUNTIME = DATA / "runtime" / VERSION
+if VERSION == "3.3.0" and not RUNTIME.exists() and (RUNTIME.parent / "3.2.0").is_dir():
+    RUNTIME = RUNTIME.parent / "3.2.0"
 MODULES = RUNTIME / "node_modules"
 ENGINE = MODULES / "hyperframes/bin/hyperframes.mjs"
 GSAP = MODULES / "gsap/dist/gsap.min.js"

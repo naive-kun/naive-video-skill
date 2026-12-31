@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=3840,height=2160">
+<title>从文件名到菜单 · 剪辑对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c171b}#demo{position:relative;overflow:hidden;width:3840px;height:2160px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+<script src="gsap.min.js"></script>
+<script src="screen.js"></script>
+<script src="scene.js"></script>
+</head>
+<body>
+<div id="demo" data-composition-id="screen-demo" data-start="0" data-duration="{{DURATION}}" data-fps="30" data-width="3840" data-height="2160">
+<canvas width="3840" height="2160" id="short" class="clip" data-start="0" data-duration="6" data-track-index="0"></canvas>
+<canvas width="3840" height="2160" id="long" class="clip" data-start="6" data-duration="6" data-track-index="1"></canvas>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+window.__timelines = window.__timelines || {};
+const scenes = [];
+for (const key of ["short","long"]) {
+  const canvas = document.getElementById(key);
+  const scene = ScreenStudy(canvas, key);
+  scenes.push(scene);
+  scene.control.bind(tl, scene.draw);
+}
+gsap.set("#long",{opacity:0});
+tl.set("#long",{opacity:1},6);
+window.__timelines["screen-demo"]=tl;
+</script>
+</body></html>
